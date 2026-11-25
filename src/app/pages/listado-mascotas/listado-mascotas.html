@@ -1,0 +1,18 @@
+<main class="contenedor">
+  <section aria-labelledby="titulo-listado">
+    <h2 class="listado__titulo" id="titulo-listado">Mascotas que buscan hogar</h2>
+    <p class="listado__total" data-testid="total-mascotas">
+      {{ mascotas.length }} mascotas buscan hogar
+    </p>
+
+    <div class="listado__grilla">
+      @for (mascota of mascotas; track mascota.id) {
+        <app-tarjeta-mascota [mascota]="mascota" />
+      } @empty {
+        <p class="listado__vacio" data-testid="sin-mascotas">
+          No hay mascotas disponibles en este momento.
+        </p>
+      }
+    </div>
+  </section>
+</main>
