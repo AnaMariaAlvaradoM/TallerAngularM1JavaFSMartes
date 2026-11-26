@@ -16,6 +16,14 @@
   <p class="tarjeta__descripcion">{{ mascota().descripcion }}</p>
 
   <div class="tarjeta__acciones">
+    <button
+      class="boton boton--secundario"
+      type="button"
+      data-testid="boton-favorito"
+      (click)="alternarFavorito()"
+    >
+      {{ esFavorita() ? '❤️ En mi lista' : '🤍 Me interesa' }}
+    </button>
     <a class="boton" [routerLink]="['/mascotas', mascota().id]" data-testid="ver-detalle">
       Ver detalle
     </a>

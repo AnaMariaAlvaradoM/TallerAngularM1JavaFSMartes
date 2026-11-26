@@ -1,13 +1,39 @@
 <main class="contenedor">
   <section aria-labelledby="titulo-listado">
     <h2 class="listado__titulo" id="titulo-listado">Mascotas que buscan hogar</h2>
+
+    <div class="filtros">
+      <input
+        class="filtros__buscador"
+        type="search"
+        placeholder="Buscar por nombre"
+        aria-label="Buscar mascota por nombre"
+        data-testid="buscador"
+        [value]="busqueda()"
+        (input)="actualizarBusqueda($event)"
+      />
+      <label class="filtros__casilla">
+        <input
+          type="checkbox"
+          data-testid="solo-disponibles"
+          [checked]="soloDisponibles()"
+          (change)="actualizarSoloDisponibles($event)"
+        />
+        Solo disponibles
+      </label>
+    </div>
+
     <p class="listado__total" data-testid="total-mascotas">
-      {{ mascotas.length }} mascotas buscan hogar
+      {{ mascotasFiltradas().length }} mascotas encontradas
     </p>
 
     <div class="listado__grilla">
-      @for (mascota of mascotas; track mascota.id) {
-        <app-tarjeta-mascota [mascota]="mascota" />
+      @for (mascota of mascotasFiltradas(); track mascota.id) {
+        <app-tarjeta-mascota
+          [mascota]="mascota"
+          [esFavorita]="favoritos.esFavorita(mascota.id)"
+          (favoritoAlternado)="favoritos.alternar($event)"
+        />
       } @empty {
         <p class="listado__vacio" data-testid="sin-mascotas">
           No hay mascotas disponibles en este momento.

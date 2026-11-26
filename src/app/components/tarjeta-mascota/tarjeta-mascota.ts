@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Mascota } from '../../models/mascota';
 import { Etiqueta } from '../../shared/etiqueta/etiqueta';
@@ -10,6 +10,8 @@ import { Etiqueta } from '../../shared/etiqueta/etiqueta';
 })
 export class TarjetaMascota {
   readonly mascota = input.required<Mascota>();
+  readonly esFavorita = input(false);
+  readonly favoritoAlternado = output<number>();
 
   formatearEdad(): string {
     const edadMeses = this.mascota().edadMeses;
@@ -24,5 +26,9 @@ export class TarjetaMascota {
 
     const edadAnios = Math.floor(edadMeses / 12);
     return edadAnios === 1 ? '1 año' : `${edadAnios} años`;
+  }
+
+  alternarFavorito(): void {
+    this.favoritoAlternado.emit(this.mascota().id);
   }
 }

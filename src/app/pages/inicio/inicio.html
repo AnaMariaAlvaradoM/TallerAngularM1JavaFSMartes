@@ -5,7 +5,11 @@
 
     <div class="listado__grilla">
       @for (mascota of mascotasDestacadas; track mascota.id) {
-        <app-tarjeta-mascota [mascota]="mascota" />
+        <app-tarjeta-mascota
+          [mascota]="mascota"
+          [esFavorita]="favoritos.esFavorita(mascota.id)"
+          (favoritoAlternado)="favoritos.alternar($event)"
+        />
       }
     </div>
 
