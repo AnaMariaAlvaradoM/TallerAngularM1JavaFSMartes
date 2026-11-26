@@ -1,0 +1,23 @@
+<main class="contenedor">
+  @if (mascota(); as mascotaEncontrada) {
+    <article class="tarjeta">
+      <p class="tarjeta__dato">{{ mascotaEncontrada.especie }}</p>
+      <h2 class="tarjeta__nombre" data-testid="detalle-nombre">
+        {{ mascotaEncontrada.nombre }}
+      </h2>
+      <p class="tarjeta__descripcion">
+        {{ mascotaEncontrada.descripcion }}
+      </p>
+      <p class="tarjeta__dato">
+        Estado:
+        {{ mascotaEncontrada.adoptada ? 'Adoptada' : 'Disponible' }}
+      </p>
+    </article>
+  } @else {
+    <section class="mensaje">
+      <h2 data-testid="mascota-no-encontrada">Mascota no encontrada</h2>
+      <p>No encontramos una mascota con ese identificador.</p>
+      <a class="boton" routerLink="/mascotas" data-testid="volver-listado"> Volver al listado </a>
+    </section>
+  }
+</main>

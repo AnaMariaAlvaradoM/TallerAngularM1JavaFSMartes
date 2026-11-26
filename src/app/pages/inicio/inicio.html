@@ -1,0 +1,18 @@
+<main class="contenedor">
+  <section aria-labelledby="titulo-inicio">
+    <h2 class="listado__titulo" id="titulo-inicio">Encuentra a tu nuevo mejor amigo</h2>
+    <p class="listado__total">Conoce algunas de las mascotas que todavía buscan un hogar.</p>
+
+    <div class="listado__grilla">
+      @for (mascota of mascotasDestacadas; track mascota.id) {
+        <app-tarjeta-mascota [mascota]="mascota" />
+      }
+    </div>
+
+    <p class="tarjeta__acciones">
+      <a class="boton" routerLink="/mascotas" data-testid="ir-a-mascotas">
+        Ver todas las mascotas
+      </a>
+    </p>
+  </section>
+</main>
