@@ -49,4 +49,12 @@ export const MASCOTAS: Mascota[] = [
     descripcion: 'Fuerte, tranquilo y excelente compañero para paseos largos.',
     adoptada: true,
   },
+  {
+    id: 7,
+    nombre: 'Nube',
+    especie: 'gato',
+    edadMeses: 20,
+    descripcion: 'Tranquila y elegante, disfruta observar el mundo desde lugares altos.',
+    adoptada: true,
+  },
 ];

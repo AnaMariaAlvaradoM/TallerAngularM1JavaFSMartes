@@ -1,4 +1,4 @@
-<section class="listado">
+<!-- <section class="listado">
   <p class="listado__total" data-testid="total-mascotas">{{ mascotas.length }} mascotas buscan hogar</p>
 
   @for (mascota of mascotas; track mascota.id) {
@@ -6,4 +6,37 @@
   } @empty {
     <p class="listado__vacio" data-testid="sin-mascotas">No hay mascotas disponibles.</p>
   }
+</section> -->
+
+<section class="listado">
+<div class="filtros">
+  <input
+    type="text"
+    class="filtros__buscador"
+    data-testid="buscador"
+    placeholder="Buscar por nombre..."
+    [value]="busqueda()"
+    (input)="busqueda.set($any($event.target).value)"
+  />
+
+  <label class="filtros__casilla">
+    <input
+      type="checkbox"
+      data-testid="solo-disponibles"
+      [checked]="soloDisponibles()"
+      (change)="soloDisponibles.set($any($event.target).checked)"
+    />
+    Solo disponibles
+  </label>
+</div>
+
+<p data-testid="total-mascotas">{{ totalMascotas() }}</p>
+
+@for (mascota of mascotasFiltradas(); track mascota.id) {
+  <app-tarjeta-mascota
+    [mascota]="mascota"
+    [esFavorita]="favoritosStore.esFavorita(mascota.id)"
+    (favoritoAlternado)="favoritosStore.alternar($event)"
+  />
+}
 </section>

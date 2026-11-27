@@ -4,5 +4,15 @@
   <nav class="encabezado__nav" aria-label="Navegación principal">
     <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
     <a routerLink="/mascotas" routerLinkActive="activo">Mascotas</a>
-  </nav>
+    <span class="encabezado__contador" data-testid="contador-favoritas">
+      {{ favoritosStore.total() }}
+    </span>
+    <a
+      routerLink="/mi-lista"
+      routerLinkActive="activo"
+    >
+      Mi lista
+    </a>
+    </nav>
 </header>
+

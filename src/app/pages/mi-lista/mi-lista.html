@@ -1,0 +1,11 @@
+<h1>Mi lista</h1>
+
+@for (mascota of misMascotas(); track mascota.id) {
+  <app-tarjeta-mascota
+    [mascota]="mascota"
+    [esFavorita]="true"
+    (favoritoAlternado)="quitar($event)"
+  />
+} @empty {
+  <p data-testid="lista-vacia">Todavía no has marcado ninguna mascota.</p>
+}

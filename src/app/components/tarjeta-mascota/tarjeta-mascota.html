@@ -17,5 +17,12 @@
 
   <div class="tarjeta__acciones">
     <a class="boton boton--secundario" [routerLink]="['/mascotas', mascota().id]" data-testid="ver-detalle">Ver detalle</a>
+    <button type="button" data-testid="boton-favorito" (click)="onAlternarFavorito()" >
+    @if (esFavorita()) {
+      ❤️ En mi lista
+    } @else {
+      🤍 Me interesa
+    }
+  </button>  
   </div>
 </article>

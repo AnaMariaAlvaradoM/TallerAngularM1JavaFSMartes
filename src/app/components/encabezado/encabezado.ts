@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { FavoritosStore } from '../../services/favoritos-store';
 
 @Component({
   selector: 'app-encabezado',
@@ -7,4 +8,6 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   imports: [RouterLink, RouterLinkActive],
   templateUrl: './encabezado.html',
 })
-export class Encabezado {}
+export class Encabezado {
+  protected readonly favoritosStore = inject(FavoritosStore);
+}

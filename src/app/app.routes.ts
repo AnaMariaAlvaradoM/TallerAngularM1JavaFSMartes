@@ -19,6 +19,10 @@ export const routes: Routes = [
     title: 'Detalle de mascota',
   },
   {
+    path: 'mi-lista',
+    loadComponent: () => import('./pages/mi-lista/mi-lista').then((m) => m.MiLista),
+  },
+  {
     path: '**',
     component: NoEncontrada,
     title: 'Página no encontrada',
