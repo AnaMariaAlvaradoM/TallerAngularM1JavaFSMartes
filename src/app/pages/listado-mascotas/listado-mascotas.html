@@ -1,13 +1,3 @@
-<!-- <section class="listado">
-  <p class="listado__total" data-testid="total-mascotas">{{ mascotas.length }} mascotas buscan hogar</p>
-
-  @for (mascota of mascotas; track mascota.id) {
-    <app-tarjeta-mascota [mascota]="mascota" />
-  } @empty {
-    <p class="listado__vacio" data-testid="sin-mascotas">No hay mascotas disponibles.</p>
-  }
-</section> -->
-
 <section class="listado">
 <div class="filtros">
   <input
@@ -38,5 +28,7 @@
     [esFavorita]="favoritosStore.esFavorita(mascota.id)"
     (favoritoAlternado)="favoritosStore.alternar($event)"
   />
+} @empty {
+  <p data-testid="sin-mascotas">No hay mascotas disponibles</p>
 }
 </section>

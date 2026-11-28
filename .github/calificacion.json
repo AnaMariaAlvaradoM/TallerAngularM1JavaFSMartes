@@ -1,6 +1,6 @@
 {
   "curso": "🐾 Huella Amiga · Taller Angular · Módulo 1",
-  "fechaLimite": "2026-11-22T23:59:00-05:00",
+  "fechaLimite": "2026-11-29T23:59:00-05:00",
   "patronTest": "^\\s*it\\(",
   "entregables": ["src/app/"],
   "protegidos": [
@@ -13,7 +13,8 @@
     "tsconfig.json",
     "tsconfig.app.json",
     "tsconfig.spec.json",
-    "proxy.conf.json"
+    "proxy.conf.json",
+    "backend/"
   ],
   "ejercicios": [
     { "id": "1.1", "titulo": "Modelo Mascota", "test": "src/pruebas/fase1/01-modelo.spec.ts" },
