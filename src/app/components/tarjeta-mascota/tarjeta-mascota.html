@@ -1,4 +1,10 @@
 <article class="tarjeta" [class.tarjeta--adoptada]="mascota().adoptada">
+  <img
+    class="tarjeta__imagen"
+    [src]="imagenMascota()"
+    [alt]="'Fotografía de ' + mascota().nombre"
+  />
+
   <div class="tarjeta__etiquetas">
     <app-etiqueta [texto]="mascota().especie" />
 
@@ -17,12 +23,12 @@
 
   <div class="tarjeta__acciones">
     <a class="boton boton--secundario" [routerLink]="['/mascotas', mascota().id]" data-testid="ver-detalle">Ver detalle</a>
-    <button type="button" data-testid="boton-favorito" (click)="onAlternarFavorito()" >
-    @if (esFavorita()) {
-      ❤️ En mi lista
-    } @else {
-      🤍 Me interesa
-    }
-  </button>  
+    <button type="button" class="boton" data-testid="boton-favorito" (click)="onAlternarFavorito()">
+      @if (esFavorita()) {
+        ❤️ En mi lista
+      } @else {
+        🤍 Me interesa
+      }
+    </button>
   </div>
 </article>

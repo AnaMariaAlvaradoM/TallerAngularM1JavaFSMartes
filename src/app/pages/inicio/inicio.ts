@@ -1,9 +1,9 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { HttpClient } from '@angular/common/http';
-import { MASCOTAS } from '../../data/mascotas.mock';
+import { MascotasApi } from '../../services/mascotas-api';
 import { Mascota } from '../../models/mascota';
 import { TarjetaMascota } from '../../components/tarjeta-mascota/tarjeta-mascota';
+
 
 @Component({
   selector: 'app-inicio',
@@ -15,7 +15,7 @@ import { TarjetaMascota } from '../../components/tarjeta-mascota/tarjeta-mascota
       <p class="listado__total">Estas mascota(s) buscan hogar</p>
 
       <div class="listado__grilla">
-        @for (mascota of mascotasDisponibles; track mascota.id) {
+        @for (mascota of mascotasDisponibles(); track mascota.id) {
           <app-tarjeta-mascota [mascota]="mascota" />
         }
       </div>
@@ -27,18 +27,22 @@ import { TarjetaMascota } from '../../components/tarjeta-mascota/tarjeta-mascota
   `,
 })
 export class Inicio implements OnInit {
-  private readonly http = inject(HttpClient);
-  mascotasDisponibles: Mascota[] = MASCOTAS.filter((mascota) => !mascota.adoptada).slice(0, 3);
+  private readonly mascotasApi = inject(MascotasApi);
+
+  // Estado inicial vacío: los datos llegan en ngOnInit
+  readonly mascotasDisponibles = signal<Mascota[]>([]);
 
   ngOnInit(): void {
-    this.http.get<Mascota[]>('/api/mascotas').subscribe({
+    this.mascotasApi.listar().subscribe({
       next: (mascotas) => {
-        this.mascotasDisponibles = (mascotas ?? MASCOTAS)
-          .filter((mascota) => !mascota.adoptada)
+        const disponibles = (mascotas ?? [])
+          .filter((m) => !m.adoptada) // Si tu interfaz usa 'disponible', cambia por: m.disponible
           .slice(0, 3);
+
+        this.mascotasDisponibles.set(disponibles);
       },
       error: () => {
-        this.mascotasDisponibles = MASCOTAS.filter((mascota) => !mascota.adoptada).slice(0, 3);
+        this.mascotasDisponibles.set([]);
       },
     });
   }

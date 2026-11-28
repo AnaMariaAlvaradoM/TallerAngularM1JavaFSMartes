@@ -1,10 +1,6 @@
 # 🐾 Fase 4 · API real, refactor y entrega
 
-<<<<<<< HEAD
-**Taller Módulo 1 · Huella Amiga** · Se publica: martes 17 de noviembre · **Cierre del taller: domingo 22 de noviembre, 11:59 p. m.**
-=======
 **Taller Módulo 1 · Huella Amiga** · Se publica: martes 17 de noviembre · **Cierre del taller: domingo 29 de noviembre, 11:59 p. m.**
->>>>>>> 4eeee6c727e966983e12f9a88668840e9088f285
 
 ---
 
@@ -33,23 +29,14 @@ Lo mismo que hicimos con Tarima en la Clase 4, aplicado a Huella Amiga:
 Todo tu código sigue dentro de **`src/app/`**. El kit de estilos ya trae `mensaje`, `mensaje--error`, `mensaje--exito`, `campo` y `boton:disabled`.
 
 > [!TIP]
-<<<<<<< HEAD
-> Antes de empezar, actualiza tu fork (README, Paso 8): **Sync fork → Update branch**, y luego `git pull` y `npm install`. Con esa actualización llega también `proxy.conf.json`.
-=======
 > Antes de empezar, actualiza tu fork (README, Paso 8): **Sync fork → Update branch**, y luego `git pull` y `npm install`. Con esa actualización llegan también `proxy.conf.json` y la carpeta `backend/`.
->>>>>>> 4eeee6c727e966983e12f9a88668840e9088f285
 
 ---
 
 ## 🔌 Antes de empezar: el backend y el proxy
 
-<<<<<<< HEAD
-1. Descarga `api-modulo1.jar` (enlace en la plataforma). Necesitas **JDK 21**.
-2. En la carpeta donde lo guardaste: `java -jar api-modulo1.jar`
-=======
 1. El backend ya viene en tu repo: `backend/api-modulo1.jar` (llega con el **Sync fork** del Paso 8). Necesitas **JDK 21** (`java -version`).
 2. Desde la raíz de tu repo, en una terminal: `java -jar backend/api-modulo1.jar`. Déjala abierta mientras trabajas.
->>>>>>> 4eeee6c727e966983e12f9a88668840e9088f285
 3. Abre `http://localhost:8080/api/mascotas`: debes ver un JSON con las mascotas.
 4. En otra terminal, en tu repo: `ng serve`. Angular ya trae **`proxy.conf.json`** (lo puso la profe en la raíz): todo lo que pidas a `/api/...` desde `localhost:4200` lo reenvía a `localhost:8080`. Por eso en tu código las direcciones **empiezan por `/api/`** y nunca dicen `http://localhost:8080`.
 
@@ -184,11 +171,7 @@ Y en el navegador, con el backend corriendo y `ng serve`:
 2. Tu Pull Request se actualiza solo: **no abras otro**.
 3. Revisa la nota en el comentario del PR.
 
-<<<<<<< HEAD
-**Cierre del taller:** domingo 22 de noviembre, 11:59 p. m. A esa hora la nota se congela: lo que subas después ya no la cambia.
-=======
 **Cierre del taller:** domingo 29 de noviembre, 11:59 p. m. A esa hora la nota se congela: lo que subas después ya no la cambia.
->>>>>>> 4eeee6c727e966983e12f9a88668840e9088f285
 
 ---
 
