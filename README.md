@@ -35,7 +35,7 @@ Hay dos tipos en este taller:
 | 1 | Mar 20 oct | Base y componentes | [`fases/FASE-1.md`](fases/FASE-1.md) | Lun 2 nov · 11:59 p. m. |
 | 2 | Mar 3 nov | Navegación | [`fases/FASE-2.md`](fases/FASE-2.md) | Lun 9 nov · 11:59 p. m. |
 | 3 | Mar 10 nov | Estado compartido + revisión entre pares | [`fases/FASE-3.md`](fases/FASE-3.md) | Lun 16 nov · 11:59 p. m. |
-| 4 | Mar 17 nov | API real, refactor y entrega | [`fases/FASE-4.md`](fases/FASE-4.md) | Dom 22 nov · 11:59 p. m. (cierre) |
+| 4 | Mar 17 nov | API real, refactor y entrega | [`fases/FASE-4.md`](fases/FASE-4.md) | Dom 29 nov · 11:59 p. m. (cierre) |
 
 Todas las fases se trabajan **en este mismo repo** y se entregan en **el mismo Pull Request**. Cuando se publica una fase nueva, actualizas tu copia (Paso 8) y sigues.
 
@@ -48,6 +48,7 @@ Todas las fases se trabajan **en este mismo repo** y se entregan en **el mismo P
 | Node.js | **24 LTS** (24.15 o superior) | `node -v` |
 | Angular CLI | **22** | `ng version` |
 | Git | Cualquiera reciente | `git --version` |
+| JDK (solo Fase 4, para el backend) | **21** | `java -version` |
 
 Si te falta algo, revisa la guía de la Clase 1.
 
@@ -182,7 +183,7 @@ Para subir la nota: corrige, prueba con `npm run calificar` y vuelve a hacer `gi
 > **La nota se calcula sobre las fases publicadas.** Cuando sale una fase nueva, tu nota baja hasta que la completes: es normal.
 
 > [!WARNING]
-> **Fecha límite del taller:** domingo 22 de noviembre de 2026, 11:59 p. m. Después de esa hora los `push` ya no cambian la nota. Una primera entrega después del cierre queda con la etiqueta `⏰ Fuera de plazo`.
+> **Fecha límite del taller:** domingo 29 de noviembre de 2026, 11:59 p. m. Después de esa hora los `push` ya no cambian la nota. Una primera entrega después del cierre queda con la etiqueta `⏰ Fuera de plazo`.
 
 ---
 
