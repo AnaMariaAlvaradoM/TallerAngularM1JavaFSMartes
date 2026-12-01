@@ -1,8 +1,9 @@
-// Adaptador Angular (Vitest + node:test): corre las pruebas de cada parte del taller y calcula la nota (0.0 a 5.0).
-// La lista de partes sale de .github/calificacion.json
-// Uso local:   npm run calificar          → todo lo publicado
-//              npm run calificar -- 1     → solo la Fase 1
-//              npm run calificar -- 1.5   → solo la parte 1.5
+// Adaptador Full Stack (Angular + Vitest, Spring Boot + JUnit y node:test): corre las pruebas de cada parte
+// del taller y calcula la nota (0.0 a 5.0). La lista de partes sale de .github/calificacion.json
+// Uso local:   npm run calificar          → el módulo activo (la nota que cuenta)
+//              npm run calificar -- 5     → solo la Fase 5
+//              npm run calificar -- 5.2   → solo la parte 5.2
+//              npm run calificar -- M1    → todo el Módulo 1 (solo para mirar)
 // En GitHub Actions además genera resultado.json y el resumen del run.
 
 const fs = require("node:fs");
@@ -23,6 +24,23 @@ const TEMPORAL = path.join(RAIZ, ".calificacion-tmp");
 const TIEMPO_MAXIMO_MS = 180000;
 const MAX_FALLOS_EN_CONSOLA = 2;
 const EN_GITHUB = process.env.GITHUB_ACTIONS === "true";
+const EN_WINDOWS = process.platform === "win32";
+const API = path.join(RAIZ, "backend", "api-huella");
+const TIEMPO_MAVEN_MS = 20 * 60 * 1000;
+const MODULO_ACTIVO = CONFIG.moduloActivo || null;
+const moduloDe = (ejercicio) => ejercicio.modulo || 1;
+const nombreModulo = (numero) => ((CONFIG.modulos || []).find((m) => m.numero === numero) || {}).nombre || `Módulo ${numero}`;
+
+function recortar(texto, maximo = 220) {
+  const limpio = texto.replace(/\s+/g, " ").trim();
+  return limpio.length > maximo ? limpio.slice(0, maximo) + "…" : limpio;
+}
+
+function tipoDe(ejercicio) {
+  if (ejercicio.test.endsWith(".java")) return "java";
+  if (ejercicio.test.endsWith(".mjs")) return "node";
+  return "angular";
+}
 
 function sinColores(texto) {
   return texto.replace(/\x1b\[[0-9;]*m/g, "");
@@ -182,10 +200,166 @@ function correrNode(ejercicio, total) {
   return { pasados: Math.min(pasados, total), fallidos, aviso };
 }
 
-function correrEjercicio(ejercicio) {
+// ---------------------------------------------------------------- backend (Maven + JUnit)
+
+function traducirJava(mensaje) {
+  let m;
+  if ((m = mensaje.match(/^([\s\S]*?) ==> expected: <([\s\S]*?)> but was: <([\s\S]*?)>$/))) {
+    const [, propio, esperado, recibido] = m;
+    if (esperado === "true" || esperado === "false") return propio.trim();
+    return `${propio.trim()} (esperaba ${recortar(esperado, 80)}, recibió ${recortar(recibido, 80)})`;
+  }
+  if ((m = mensaje.match(/^([\s\S]*?) ==> /))) return m[1].trim();
+  return recortar(mensaje);
+}
+
+function causaRaiz(textoError) {
+  const causas = [...textoError.matchAll(/Caused by: ([\w.$]+)(?::\s*([^\n]*))?/g)];
+  const ultima = causas.length ? causas[causas.length - 1] : null;
+  const texto = ultima ? `${ultima[1].split(".").pop()}: ${ultima[2] || ""}` : textoError.split("\n")[0];
+  let m;
+  if (/Unable to find a @SpringBootConfiguration/.test(textoError)) {
+    return "No encuentro HuellaApiApplication en el paquete co.huellaamiga.api (no cambies el paquete ni la clase principal).";
+  }
+  if ((m = textoError.match(/Could not resolve placeholder '([^']+)'/))) {
+    return `Falta la propiedad "${m[1]}" en application.properties.`;
+  }
+  if ((m = textoError.match(/No qualifying bean of type '([^']+)'/))) {
+    return `Spring no encuentra un bean de tipo ${m[1].split(".").pop()}: ¿le falta @Service, @Component o @Repository, o está fuera del paquete com.devsenior.llavemaestra?`;
+  }
+  if (/circular reference|BeanCurrentlyInCreationException/.test(textoError)) {
+    return "Hay una dependencia circular entre tus beans (A necesita a B y B necesita a A). Revisa los constructores.";
+  }
+  if ((m = textoError.match(/Ambiguous mapping[^\n]*/))) {
+    return `Dos métodos de tus controladores responden a la misma URL: ${recortar(m[0], 160)}`;
+  }
+  if ((m = textoError.match(/No property '([^']+)' found for type '([^']+)'/))) {
+    return `Un método de tu repositorio busca por "${m[1]}", pero la entidad ${m[2]} no tiene ese campo: revisa el nombre del método.`;
+  }
+  return recortar(texto);
+}
+
+function humanizar(metodo) {
+  return metodo
+    .replace(/\(\)$/, "")
+    .replace(/([a-záéíóúñ0-9])([A-ZÁÉÍÓÚÑ])/g, "$1 $2")
+    .replace(/^./, (c) => c.toLowerCase())
+    .toLowerCase();
+}
+
+function errorDeCompilacionJava(salida) {
+  const lineas = sinColores(salida).split(/\r?\n/);
+  for (const linea of lineas) {
+    const m = linea.match(/\[ERROR\]\s+(?:.*?)(src[\\/]main[\\/]java[\\/][^:\s]+\.java):\[(\d+),\d+\]\s*(.*)$/);
+    if (m) {
+      const archivo = "backend/api-huella/" + m[1].split("\\").join("/");
+      let detalle = m[3].trim();
+      if (/cannot find symbol/.test(detalle)) detalle = "no encuentra un nombre (clase, método o variable): revisa mayúsculas e imports";
+      if (/class (\w+) is public, should be declared in a file named/.test(detalle)) detalle = "el nombre de la clase no coincide con el nombre del archivo";
+      if (/';' expected/.test(detalle)) detalle = "falta un punto y coma (;)";
+      if (/package [\w.]+ does not exist/.test(detalle)) detalle = detalle.replace(/package ([\w.]+) does not exist/, "el paquete $1 no existe: revisa el import");
+      return `${archivo}, línea ${m[2]}: ${detalle}`;
+    }
+  }
+  return "";
+}
+
+// En Windows un .cmd se ejecuta a través de cmd.exe
+function comandoMaven(argumentos) {
+  if (process.env.CALIFICAR_MVN) return { comando: process.env.CALIFICAR_MVN, args: argumentos };
+  return EN_WINDOWS
+    ? { comando: "cmd.exe", args: ["/d", "/c", "mvnw.cmd", ...argumentos] }
+    : { comando: "./mvnw", args: argumentos };
+}
+
+function correrBackend(ejercicios) {
+  const resultados = new Map();
+  if (ejercicios.length === 0) return resultados;
+
+  const clases = ejercicios.map((e) => path.basename(e.test, ".java"));
+  const reportes = path.join(API, "target", "surefire-reports");
+  fs.rmSync(reportes, { recursive: true, force: true });
+
+  if (!EN_GITHUB) {
+    console.log("   ☕ Backend: compilando y levantando tu API de Spring Boot…");
+    console.log("      (la primera vez descarga dependencias: puede tardar varios minutos)");
+  }
+  const { comando, args } = comandoMaven([
+    "-B", "-q", "test", `-Dtest=${clases.join(",")}`,
+    "-Dsurefire.failIfNoSpecifiedTests=false", "-Dmaven.test.failure.ignore=true", "-DtrimStackTrace=false",
+  ]);
+  const proceso = spawnSync(comando, args, { cwd: API, encoding: "utf8", timeout: TIEMPO_MAVEN_MS, maxBuffer: 64 * 1024 * 1024 });
+  const salida = (proceso.stdout || "") + "\n" + (proceso.stderr || "");
+
+  let avisoGeneral = "";
+  if (proceso.error && proceso.error.code === "ENOENT") {
+    avisoGeneral = "No pude ejecutar Maven (mvnw). Revisa que estés en la carpeta del repo y que tengas Java 17 o superior (java -version).";
+  } else if (proceso.error && proceso.error.code === "ETIMEDOUT") {
+    avisoGeneral = "El backend tardó demasiado: revisa si tienes un ciclo infinito o algo que se queda esperando.";
+  } else if (/COMPILATION ERROR|Compilation failure/.test(salida)) {
+    const detalle = errorDeCompilacionJava(salida);
+    avisoGeneral = `Tu backend no compiló${detalle ? `: ${detalle}` : ". Ejecuta mvnw compile dentro de backend/api-huella/ para ver el error."}`;
+  } else if (/JAVA_HOME|java: (command )?not found|no se reconoce/i.test(salida)) {
+    avisoGeneral = "No encuentro Java: instala el JDK 17 o superior y vuelve a abrir la terminal.";
+  }
+
+  for (const ejercicio of ejercicios) {
+    const clase = path.basename(ejercicio.test, ".java");
+    const paquete = ejercicio.test.split("/java/")[1].replace(/\.java$/, "").split("/").join(".");
+    const archivo = path.join(reportes, `TEST-${paquete}.xml`);
+    const total = contarTests(ejercicio.test);
+
+    if (!fs.existsSync(archivo)) {
+      resultados.set(ejercicio.id, {
+        pasados: 0,
+        fallidos: [],
+        aviso: avisoGeneral || "No se pudieron correr las pruebas del backend: ejecuta mvnw test dentro de backend/api-huella/ para ver el error.",
+      });
+      continue;
+    }
+
+    const xml = fs.readFileSync(archivo, "utf8");
+    const fallidos = [];
+    let pasados = 0;
+    let arranque = "";
+    for (const caso of xml.matchAll(/<testcase\b[^>]*\bname="([^"]*)"[^>]*?(?:\/>|>([\s\S]*?)<\/testcase>)/g)) {
+      const nombre = humanizar(desescapar(caso[1]));
+      const cuerpo = caso[2] || "";
+      const fallo = cuerpo.match(/<(failure|error)\b([^>]*)>([\s\S]*?)<\/\1>|<(failure|error)\b([^>]*)\/>/);
+      if (!fallo) {
+        if (!/<skipped/.test(cuerpo)) pasados++;
+        continue;
+      }
+      const atributos = fallo[2] || fallo[5] || "";
+      const mensaje = desescapar((atributos.match(/\bmessage="([^"]*)"/) || [])[1] || "");
+      const detalle = desescapar(fallo[3] || "");
+      if (/ApplicationContext|failure threshold|SpringBootConfiguration/.test(mensaje + detalle) || !nombre) {
+        arranque = arranque || causaRaiz(detalle || mensaje);
+        fallidos.push({ nombre, mensaje: "" });
+      } else if (/TimeoutException|timed out after/.test(mensaje + detalle)) {
+        fallidos.push({ nombre, mensaje: "Tiempo agotado: revisa si tienes un ciclo infinito." });
+      } else {
+        fallidos.push({ nombre, mensaje: traducirJava(mensaje || recortar(detalle)) });
+      }
+    }
+    resultados.set(ejercicio.id, {
+      pasados: Math.min(pasados, total),
+      fallidos: arranque ? [] : fallidos,
+      aviso: arranque ? `Tu aplicación no arrancó: ${arranque}` : "",
+      clase,
+    });
+  }
+  return resultados;
+}
+
+
+function correrEjercicio(ejercicio, backend) {
   const total = contarTests(ejercicio.test);
   if (!EN_GITHUB) process.stdout.write(`   ⏳ ${ejercicio.id} ${ejercicio.titulo}…\r`);
-  const r = ejercicio.test.endsWith(".mjs") ? correrNode(ejercicio, total) : correrAngular(ejercicio, total);
+  const tipo = tipoDe(ejercicio);
+  const r = tipo === "java"
+    ? backend.get(ejercicio.id) || { pasados: 0, fallidos: [], aviso: "No se pudieron correr las pruebas del backend." }
+    : tipo === "node" ? correrNode(ejercicio, total) : correrAngular(ejercicio, total);
   if (!EN_GITHUB) process.stdout.write(" ".repeat(60) + "\r");
   return { id: ejercicio.id, titulo: ejercicio.titulo, total, ...r };
 }
@@ -203,7 +377,7 @@ function icono(r) {
 }
 
 function imprimirEnConsola(resultados, resumen) {
-  console.log(`\n${CONFIG.curso} · Resultados\n`);
+  console.log(`\n${CONFIG.curso} · ${resumen.titulo} · Resultados\n`);
   for (const r of resultados) {
     console.log(`${icono(r)} ${r.id} ${r.titulo.padEnd(24)} ${r.pasados}/${r.total} pruebas`);
     if (r.aviso) console.log(`     ⚠️  ${r.aviso}`);
@@ -228,7 +402,7 @@ function escribirResumenGithub(resultados, resumen) {
       return `**${r.id} · ${r.titulo}**\n${items.join("\n")}`;
     });
   const markdown = [
-    `## 🎯 Nota: ${resumen.nota.toFixed(1)} / 5.0`,
+    `## 🎯 Nota ${resumen.titulo}: ${resumen.nota.toFixed(1)} / 5.0`,
     `Pruebas aprobadas: **${resumen.pasados}/${resumen.total}**`,
     "",
     "| Estado | Parte | Pruebas |",
@@ -247,16 +421,30 @@ if (!NG) {
   process.exit(1);
 }
 
-const filtro = process.argv[2];
-const ejercicios = CONFIG.ejercicios.filter((e) => !filtro || e.id === filtro || e.id.startsWith(`${filtro}.`));
+const filtro = (process.argv[2] || "").toUpperCase();
+const porModulo = filtro.match(/^M(\d+)$/);
+let ejercicios;
+let titulo;
+if (porModulo) {
+  ejercicios = CONFIG.ejercicios.filter((e) => moduloDe(e) === Number(porModulo[1]));
+  titulo = nombreModulo(Number(porModulo[1]));
+} else if (filtro) {
+  ejercicios = CONFIG.ejercicios.filter((e) => e.id === filtro || e.id.startsWith(`${filtro}.`));
+  titulo = ejercicios.length ? nombreModulo(moduloDe(ejercicios[0])) : "";
+} else {
+  ejercicios = CONFIG.ejercicios.filter((e) => !MODULO_ACTIVO || moduloDe(e) === MODULO_ACTIVO);
+  titulo = MODULO_ACTIVO ? nombreModulo(MODULO_ACTIVO) : "Taller";
+}
 if (ejercicios.length === 0) {
-  console.log(`No encontré "${filtro}". Las partes disponibles son: ${CONFIG.ejercicios.map((e) => e.id).join(", ")}`);
+  const ids = [...CONFIG.ejercicios.map((e) => e.id), ...(CONFIG.modulos || []).map((m) => `M${m.numero}`)];
+  console.log(`No encontré "${process.argv[2]}". Las partes disponibles son: ${ids.join(", ")}`);
   process.exit(1);
 }
 
 console.log(`\nCalificando ${ejercicios.length} parte(s). Cada una compila tu proyecto: puede tardar un poco.`);
-const resultados = ejercicios.map(correrEjercicio);
-const resumen = calcularNota(resultados);
+const backend = correrBackend(ejercicios.filter((e) => tipoDe(e) === "java"));
+const resultados = ejercicios.map((e) => correrEjercicio(e, backend));
+const resumen = { ...calcularNota(resultados), titulo };
 imprimirEnConsola(resultados, resumen);
 if (EN_GITHUB) escribirResumenGithub(resultados, resumen);
 fs.rmSync(TEMPORAL, { recursive: true, force: true });
