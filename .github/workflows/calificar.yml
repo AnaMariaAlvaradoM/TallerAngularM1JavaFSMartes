@@ -47,6 +47,13 @@ jobs:
           done
           rm -rf entrega
 
+      # Sin caché a propósito: en pull_request_target la caché es la de main
+      - name: Instalar Java 21 (backend del Módulo 2)
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
       - name: Instalar Node.js
         uses: actions/setup-node@v7
         with:
@@ -55,6 +62,9 @@ jobs:
 
       - name: Instalar dependencias (las de main)
         run: npm ci --no-audit --no-fund
+
+      - name: Preparar el wrapper de Maven
+        run: chmod +x backend/api-huella/mvnw
 
       - name: Correr pruebas y calcular nota
         run: node scripts/calificar.js
@@ -97,7 +107,16 @@ jobs:
           script: |
             const fs = require("fs");
             const { owner, repo } = context.repo;
-            const MARCADOR = "<!-- nota-automatica -->";
+            // Cada módulo tiene su propia nota: el Módulo 1 usa la etiqueta "Nota X.X" y su comentario;
+            // desde el Módulo 2, "Nota M2 X.X" y un comentario aparte. La nota de un módulo cerrado no se toca.
+            const config = JSON.parse(fs.readFileSync(".github/calificacion.json", "utf8"));
+            const moduloActivo = config.moduloActivo || 1;
+            const modulo = (config.modulos || []).find((m) => m.numero === moduloActivo) || {};
+            const nombreModulo = modulo.nombre || `Módulo ${moduloActivo}`;
+            const fechaLimite = modulo.fechaLimite || config.fechaLimite;
+            const PREFIJO = moduloActivo === 1 ? "Nota " : `Nota M${moduloActivo} `;
+            const esDeEsteModulo = (nombre) => moduloActivo === 1 ? /^Nota \d/.test(nombre) : nombre.startsWith(PREFIJO);
+            const MARCADOR = moduloActivo === 1 ? "<!-- nota-automatica -->" : `<!-- nota-automatica-m${moduloActivo} -->`;
             const REVISAR = "⚠️ Revisar";
             const FUERA_DE_PLAZO = "⏰ Fuera de plazo";
             const enlaceRun = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
@@ -117,23 +136,22 @@ jobs:
               return;
             }
 
-            // 2. Ejercicios y cantidad de tests: se leen de main (.github/calificacion.json), no del artefacto
-            const config = JSON.parse(fs.readFileSync(".github/calificacion.json", "utf8"));
+            // 2. Ejercicios del módulo activo y cantidad de tests: se leen de main (.github/calificacion.json), no del artefacto
             const patronTest = new RegExp(config.patronTest, "gm");
-            const ejercicios = config.ejercicios.map((ej) => ({
+            const ejercicios = config.ejercicios.filter((ej) => (ej.modulo || 1) === moduloActivo).map((ej) => ({
               id: ej.id,
               titulo: ej.titulo,
               total: (fs.readFileSync(ej.test, "utf8").match(patronTest) || []).length,
             }));
 
             // 2b. Fecha límite (opcional): después de esa hora los push ya no cambian la nota
-            if (config.fechaLimite && new Date() > new Date(config.fechaLimite)) {
-              const yaTieneNota = pr.labels.some((l) => l.name.startsWith("Nota "));
+            if (fechaLimite && new Date() > new Date(fechaLimite)) {
+              const yaTieneNota = pr.labels.some((l) => esDeEsteModulo(l.name));
               if (!yaTieneNota) {
                 await crearEtiqueta(FUERA_DE_PLAZO, "6e7781");
                 await github.rest.issues.addLabels({ owner, repo, issue_number: pr.number, labels: [FUERA_DE_PLAZO] });
               }
-              core.info(`PR #${pr.number}: push después de la fecha límite (${config.fechaLimite}); la nota no cambia.`);
+              core.info(`PR #${pr.number}: push después de la fecha límite (${fechaLimite}); la nota no cambia.`);
               return;
             }
 
@@ -167,13 +185,13 @@ jobs:
               .filter((f) => config.protegidos.some((p) => (p.endsWith("/") ? f.startsWith(p) : f === p)));
 
             // 5. Etiquetas: "Nota X.X" (y "⚠️ Revisar" si aplica)
-            const etiqueta = `Nota ${nota.toFixed(1)}`;
+            const etiqueta = `${PREFIJO}${nota.toFixed(1)}`;
             const color = nota >= 4 ? "2da44e" : nota >= 3 ? "d4a72c" : "cf222e";
             await crearEtiqueta(etiqueta, color);
             if (protegidos.length) await crearEtiqueta(REVISAR, "bf8700");
 
             for (const { name } of pr.labels) {
-              const vieja = (name.startsWith("Nota ") && name !== etiqueta) || (name === REVISAR && !protegidos.length);
+              const vieja = (esDeEsteModulo(name) && name !== etiqueta) || (name === REVISAR && !protegidos.length);
               if (vieja) await github.rest.issues.removeLabel({ owner, repo, issue_number: pr.number, name });
             }
             await github.rest.issues.addLabels({
@@ -190,7 +208,7 @@ jobs:
               : "";
             const cuerpo = [
               MARCADOR,
-              `## 🎯 Nota: ${nota.toFixed(1)} / 5.0`,
+              `## 🎯 Nota ${nombreModulo}: ${nota.toFixed(1)} / 5.0`,
               `Tests aprobados: **${pasados}/${total}**`,
               avisoProtegidos + avisoSinResultado,
               "| Estado | Ejercicio | Tests |",

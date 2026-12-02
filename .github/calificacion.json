@@ -1,8 +1,24 @@
 {
-  "curso": "🐾 Huella Amiga · Taller Angular · Módulo 1",
-  "fechaLimite": "2026-11-29T23:59:00-05:00",
-  "patronTest": "^\\s*it\\(",
-  "entregables": ["src/app/"],
+  "curso": "🐾 Huella Amiga · Taller Full Stack",
+  "moduloActivo": 2,
+  "modulos": [
+    {
+      "numero": 1,
+      "nombre": "Módulo 1 · Angular",
+      "fechaLimite": "2026-11-29T23:59:00-05:00"
+    },
+    {
+      "numero": 2,
+      "nombre": "Módulo 2 · Spring Boot + JWT",
+      "fechaLimite": "2027-01-17T23:59:00-05:00"
+    }
+  ],
+  "patronTest": "^\\s*(it\\(|@Test\\b)",
+  "entregables": [
+    "src/app/",
+    "backend/api-huella/src/main/",
+    "BITACORA-IA.md"
+  ],
   "protegidos": [
     "src/pruebas/",
     "scripts/",
@@ -14,39 +30,244 @@
     "tsconfig.app.json",
     "tsconfig.spec.json",
     "proxy.conf.json",
-    "backend/"
+    "backend/README.md",
+    "backend/api-modulo1/",
+    "backend/api-modulo1.jar",
+    "backend/api-huella/pom.xml",
+    "backend/api-huella/mvnw",
+    "backend/api-huella/mvnw.cmd",
+    "backend/api-huella/.mvn/",
+    "backend/api-huella/src/test/",
+    "fases/"
   ],
   "ejercicios": [
-    { "id": "1.1", "titulo": "Modelo Mascota", "test": "src/pruebas/fase1/01-modelo.spec.ts" },
-    { "id": "1.2", "titulo": "Datos de prueba", "test": "src/pruebas/fase1/02-datos.spec.ts" },
-    { "id": "1.3", "titulo": "Etiqueta", "test": "src/pruebas/fase1/03-etiqueta.spec.ts" },
-    { "id": "1.4", "titulo": "Encabezado", "test": "src/pruebas/fase1/04-encabezado.spec.ts" },
-    { "id": "1.5", "titulo": "Tarjeta de mascota", "test": "src/pruebas/fase1/05-tarjeta-mascota.spec.ts" },
-    { "id": "1.6", "titulo": "Listado de mascotas", "test": "src/pruebas/fase1/06-listado-mascotas.spec.ts" },
-    { "id": "1.7", "titulo": "Estructura", "test": "src/pruebas/fase1/07-estructura.test.mjs" },
-    { "id": "2.1", "titulo": "Rutas", "test": "src/pruebas/fase2/01-rutas.spec.ts" },
-    { "id": "2.2", "titulo": "Navegación completa", "test": "src/pruebas/fase2/02-navegacion.spec.ts" },
-    { "id": "2.3", "titulo": "Inicio", "test": "src/pruebas/fase2/03-inicio.spec.ts" },
-    { "id": "2.4", "titulo": "Detalle de mascota", "test": "src/pruebas/fase2/04-detalle-mascota.spec.ts" },
-    { "id": "2.5", "titulo": "Enlace de la tarjeta", "test": "src/pruebas/fase2/05-enlace-tarjeta.spec.ts" },
-    { "id": "2.6", "titulo": "Página 404", "test": "src/pruebas/fase2/06-no-encontrada.spec.ts" },
-    { "id": "2.7", "titulo": "Navegación del encabezado", "test": "src/pruebas/fase2/07-navegacion-encabezado.spec.ts" },
-    { "id": "2.8", "titulo": "Estructura del router", "test": "src/pruebas/fase2/08-estructura.test.mjs" },
-    { "id": "3.1", "titulo": "FavoritosStore", "test": "src/pruebas/fase3/01-favoritos-store.spec.ts" },
-    { "id": "3.2", "titulo": "alternar y esFavorita", "test": "src/pruebas/fase3/02-alternar.spec.ts" },
-    { "id": "3.3", "titulo": "Botón de favorito en la tarjeta", "test": "src/pruebas/fase3/03-tarjeta-favorito.spec.ts" },
-    { "id": "3.4", "titulo": "Buscador del listado", "test": "src/pruebas/fase3/04-buscador.spec.ts" },
-    { "id": "3.5", "titulo": "Casilla solo disponibles", "test": "src/pruebas/fase3/05-solo-disponibles.spec.ts" },
-    { "id": "3.6", "titulo": "Total filtrado y favoritas desde el listado", "test": "src/pruebas/fase3/06-listado-conectado.spec.ts" },
-    { "id": "3.7", "titulo": "Contador en el encabezado", "test": "src/pruebas/fase3/07-contador-encabezado.spec.ts" },
-    { "id": "3.8", "titulo": "Página Mi lista", "test": "src/pruebas/fase3/08-mi-lista.spec.ts" },
-    { "id": "3.9", "titulo": "Estructura del estado", "test": "src/pruebas/fase3/09-estructura.test.mjs" },
-    { "id": "4.1", "titulo": "Modelo SolicitudAdopcion", "test": "src/pruebas/fase4/01-modelo-solicitud.spec.ts" },
-    { "id": "4.2", "titulo": "MascotasApi", "test": "src/pruebas/fase4/02-mascotas-api.spec.ts" },
-    { "id": "4.3", "titulo": "mensajeDeError", "test": "src/pruebas/fase4/03-mensaje-error.spec.ts" },
-    { "id": "4.4", "titulo": "Listado conectado a la API", "test": "src/pruebas/fase4/04-listado-api.spec.ts" },
-    { "id": "4.5", "titulo": "Detalle conectado a la API", "test": "src/pruebas/fase4/05-detalle-api.spec.ts" },
-    { "id": "4.6", "titulo": "Solicitud de adopción", "test": "src/pruebas/fase4/06-solicitud-adopcion.spec.ts" },
-    { "id": "4.7", "titulo": "Estructura de la conexión", "test": "src/pruebas/fase4/07-estructura.test.mjs" }
+    {
+      "id": "1.1",
+      "modulo": 1,
+      "titulo": "Modelo Mascota",
+      "test": "src/pruebas/fase1/01-modelo.spec.ts"
+    },
+    {
+      "id": "1.2",
+      "modulo": 1,
+      "titulo": "Datos de prueba",
+      "test": "src/pruebas/fase1/02-datos.spec.ts"
+    },
+    {
+      "id": "1.3",
+      "modulo": 1,
+      "titulo": "Etiqueta",
+      "test": "src/pruebas/fase1/03-etiqueta.spec.ts"
+    },
+    {
+      "id": "1.4",
+      "modulo": 1,
+      "titulo": "Encabezado",
+      "test": "src/pruebas/fase1/04-encabezado.spec.ts"
+    },
+    {
+      "id": "1.5",
+      "modulo": 1,
+      "titulo": "Tarjeta de mascota",
+      "test": "src/pruebas/fase1/05-tarjeta-mascota.spec.ts"
+    },
+    {
+      "id": "1.6",
+      "modulo": 1,
+      "titulo": "Listado de mascotas",
+      "test": "src/pruebas/fase1/06-listado-mascotas.spec.ts"
+    },
+    {
+      "id": "1.7",
+      "modulo": 1,
+      "titulo": "Estructura",
+      "test": "src/pruebas/fase1/07-estructura.test.mjs"
+    },
+    {
+      "id": "2.1",
+      "modulo": 1,
+      "titulo": "Rutas",
+      "test": "src/pruebas/fase2/01-rutas.spec.ts"
+    },
+    {
+      "id": "2.2",
+      "modulo": 1,
+      "titulo": "Navegación completa",
+      "test": "src/pruebas/fase2/02-navegacion.spec.ts"
+    },
+    {
+      "id": "2.3",
+      "modulo": 1,
+      "titulo": "Inicio",
+      "test": "src/pruebas/fase2/03-inicio.spec.ts"
+    },
+    {
+      "id": "2.4",
+      "modulo": 1,
+      "titulo": "Detalle de mascota",
+      "test": "src/pruebas/fase2/04-detalle-mascota.spec.ts"
+    },
+    {
+      "id": "2.5",
+      "modulo": 1,
+      "titulo": "Enlace de la tarjeta",
+      "test": "src/pruebas/fase2/05-enlace-tarjeta.spec.ts"
+    },
+    {
+      "id": "2.6",
+      "modulo": 1,
+      "titulo": "Página 404",
+      "test": "src/pruebas/fase2/06-no-encontrada.spec.ts"
+    },
+    {
+      "id": "2.7",
+      "modulo": 1,
+      "titulo": "Navegación del encabezado",
+      "test": "src/pruebas/fase2/07-navegacion-encabezado.spec.ts"
+    },
+    {
+      "id": "2.8",
+      "modulo": 1,
+      "titulo": "Estructura del router",
+      "test": "src/pruebas/fase2/08-estructura.test.mjs"
+    },
+    {
+      "id": "3.1",
+      "modulo": 1,
+      "titulo": "FavoritosStore",
+      "test": "src/pruebas/fase3/01-favoritos-store.spec.ts"
+    },
+    {
+      "id": "3.2",
+      "modulo": 1,
+      "titulo": "alternar y esFavorita",
+      "test": "src/pruebas/fase3/02-alternar.spec.ts"
+    },
+    {
+      "id": "3.3",
+      "modulo": 1,
+      "titulo": "Botón de favorito en la tarjeta",
+      "test": "src/pruebas/fase3/03-tarjeta-favorito.spec.ts"
+    },
+    {
+      "id": "3.4",
+      "modulo": 1,
+      "titulo": "Buscador del listado",
+      "test": "src/pruebas/fase3/04-buscador.spec.ts"
+    },
+    {
+      "id": "3.5",
+      "modulo": 1,
+      "titulo": "Casilla solo disponibles",
+      "test": "src/pruebas/fase3/05-solo-disponibles.spec.ts"
+    },
+    {
+      "id": "3.6",
+      "modulo": 1,
+      "titulo": "Total filtrado y favoritas desde el listado",
+      "test": "src/pruebas/fase3/06-listado-conectado.spec.ts"
+    },
+    {
+      "id": "3.7",
+      "modulo": 1,
+      "titulo": "Contador en el encabezado",
+      "test": "src/pruebas/fase3/07-contador-encabezado.spec.ts"
+    },
+    {
+      "id": "3.8",
+      "modulo": 1,
+      "titulo": "Página Mi lista",
+      "test": "src/pruebas/fase3/08-mi-lista.spec.ts"
+    },
+    {
+      "id": "3.9",
+      "modulo": 1,
+      "titulo": "Estructura del estado",
+      "test": "src/pruebas/fase3/09-estructura.test.mjs"
+    },
+    {
+      "id": "4.1",
+      "modulo": 1,
+      "titulo": "Modelo SolicitudAdopcion",
+      "test": "src/pruebas/fase4/01-modelo-solicitud.spec.ts"
+    },
+    {
+      "id": "4.2",
+      "modulo": 1,
+      "titulo": "MascotasApi",
+      "test": "src/pruebas/fase4/02-mascotas-api.spec.ts"
+    },
+    {
+      "id": "4.3",
+      "modulo": 1,
+      "titulo": "mensajeDeError",
+      "test": "src/pruebas/fase4/03-mensaje-error.spec.ts"
+    },
+    {
+      "id": "4.4",
+      "modulo": 1,
+      "titulo": "Listado conectado a la API",
+      "test": "src/pruebas/fase4/04-listado-api.spec.ts"
+    },
+    {
+      "id": "4.5",
+      "modulo": 1,
+      "titulo": "Detalle conectado a la API",
+      "test": "src/pruebas/fase4/05-detalle-api.spec.ts"
+    },
+    {
+      "id": "4.6",
+      "modulo": 1,
+      "titulo": "Solicitud de adopción",
+      "test": "src/pruebas/fase4/06-solicitud-adopcion.spec.ts"
+    },
+    {
+      "id": "4.7",
+      "modulo": 1,
+      "titulo": "Estructura de la conexión",
+      "test": "src/pruebas/fase4/07-estructura.test.mjs"
+    },
+    {
+      "id": "5.1",
+      "modulo": 2,
+      "titulo": "Backend · Mascotas",
+      "test": "backend/api-huella/src/test/java/co/huellaamiga/api/pruebas/fase5/Fase5MascotasTest.java"
+    },
+    {
+      "id": "5.2",
+      "modulo": 2,
+      "titulo": "Backend · Solicitudes",
+      "test": "backend/api-huella/src/test/java/co/huellaamiga/api/pruebas/fase5/Fase5SolicitudesTest.java"
+    },
+    {
+      "id": "5.3",
+      "modulo": 2,
+      "titulo": "Backend · Retirar",
+      "test": "backend/api-huella/src/test/java/co/huellaamiga/api/pruebas/fase5/Fase5RetirarTest.java"
+    },
+    {
+      "id": "5.4",
+      "modulo": 2,
+      "titulo": "SolicitudesApi",
+      "test": "src/pruebas/fase5/04-solicitudes-api.spec.ts"
+    },
+    {
+      "id": "5.5",
+      "modulo": 2,
+      "titulo": "Página Mis solicitudes",
+      "test": "src/pruebas/fase5/05-mis-solicitudes.spec.ts"
+    },
+    {
+      "id": "5.6",
+      "modulo": 2,
+      "titulo": "Ruta y enlace",
+      "test": "src/pruebas/fase5/06-ruta-y-encabezado.spec.ts"
+    },
+    {
+      "id": "5.7",
+      "modulo": 2,
+      "titulo": "Estructura de la Fase 5",
+      "test": "src/pruebas/fase5/07-estructura.test.mjs"
+    }
   ]
 }
