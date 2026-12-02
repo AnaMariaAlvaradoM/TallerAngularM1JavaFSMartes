@@ -1,4 +1,4 @@
-# 🐾 Huella Amiga · Taller Angular · Módulo 1
+# 🐾 Huella Amiga · Taller Full Stack · Módulos 1 y 2
 
 **Java Full Stack Developer · Dev Senior Code · martes**
 
@@ -37,7 +37,18 @@ Hay dos tipos en este taller:
 | 3 | Mar 10 nov | Estado compartido + revisión entre pares | [`fases/FASE-3.md`](fases/FASE-3.md) | Lun 16 nov · 11:59 p. m. |
 | 4 | Mar 17 nov | API real, refactor y entrega | [`fases/FASE-4.md`](fases/FASE-4.md) | Dom 29 nov · 11:59 p. m. (cierre) |
 
+### Módulo 2 · Tu propio backend en Spring Boot + login con JWT
+
+| Fase | Se publica | Tema | Enunciado | Checkpoint |
+|---|---|---|---|---|
+| 5 | Mar 1 dic | Tu propio backend y retirar una solicitud | [`fases/FASE-5.md`](fases/FASE-5.md) | Lun 7 dic · 11:59 p. m. |
+| 6 | Mar 8 dic | Los adoptantes ingresan (login con JWT) | `fases/FASE-6.md` | Lun 14 dic · 11:59 p. m. |
+| 7 | Mar 15 dic | Cada adoptante, sus solicitudes | `fases/FASE-7.md` | Lun 11 ene · 11:59 p. m. |
+| 8 | Mar 12 ene | Entrega profesional del login | `fases/FASE-8.md` | Dom 17 ene · 11:59 p. m. (cierre) |
+
 Todas las fases se trabajan **en este mismo repo** y se entregan en **el mismo Pull Request**. Cuando se publica una fase nueva, actualizas tu copia (Paso 8) y sigues.
+
+**Cada módulo tiene su propia nota.** La del Módulo 1 quedó en la etiqueta `Nota X.X`. La del Módulo 2 sale de las Fases 5 a 8, en la etiqueta `Nota M2 X.X` y en un comentario aparte.
 
 ---
 
@@ -48,7 +59,7 @@ Todas las fases se trabajan **en este mismo repo** y se entregan en **el mismo P
 | Node.js | **24 LTS** (24.15 o superior) | `node -v` |
 | Angular CLI | **22** | `ng version` |
 | Git | Cualquiera reciente | `git --version` |
-| JDK (solo Fase 4, para el backend) | **21** | `java -version` |
+| JDK (backend, desde la Fase 4) | **21** | `java -version` |
 
 Si te falta algo, revisa la guía de la Clase 1.
 
@@ -124,11 +135,12 @@ Desde la carpeta del repo:
 
 | Comando | Qué califica |
 |---|---|
-| `npm run calificar` | Todo lo publicado hasta hoy |
-| `npm run calificar -- 1` | Solo la Fase 1 |
-| `npm run calificar -- 1.5` | Solo la parte 1.5 (más rápido mientras corriges) |
+| `npm run calificar` | El módulo actual (la nota que cuenta) |
+| `npm run calificar -- 5` | Solo la Fase 5 |
+| `npm run calificar -- 5.4` | Solo la parte 5.4 (más rápido mientras corriges) |
+| `npm run calificar -- M1` | Todo el Módulo 1 (solo para mirar) |
 
-Cada parte compila tu proyecto, así que tarda unos segundos por parte.
+Cada parte de Angular compila tu proyecto, así que tarda unos segundos por parte. Las partes del backend corren con Maven (`mvnw`): la primera vez descarga dependencias y puede tardar unos minutos.
 
 ### Cómo leer el resultado
 
@@ -154,7 +166,7 @@ git push
 
 ---
 
-## Paso 6 · Abrir tu Pull Request (solo UNO en todo el módulo)
+## Paso 6 · Abrir tu Pull Request (solo UNO para los dos módulos)
 
 **Definición técnica:** un *Pull Request* (PR) es una solicitud para que revisen los cambios de tu fork contra el repo original.
 
@@ -165,7 +177,7 @@ git push
 3. **Título:** tu nombre completo (por ejemplo `Ana María Pérez Gómez`).
 4. Clic en **Create pull request**.
 
-Un solo PR para las 4 fases: cada `git push` lo actualiza solo. **No abras otro.**
+Un solo PR para todas las fases de los dos módulos: cada `git push` lo actualiza solo. **No abras otro.**
 
 ---
 
@@ -182,8 +194,10 @@ Para subir la nota: corrige, prueba con `npm run calificar` y vuelve a hacer `gi
 > [!IMPORTANT]
 > **La nota se calcula sobre las fases publicadas.** Cuando sale una fase nueva, tu nota baja hasta que la completes: es normal.
 
+En el Módulo 2 aparece además la etiqueta `Nota M2 X.X` y un comentario nuevo con la tabla de las Fases 5 a 8. La etiqueta y el comentario del Módulo 1 se quedan como estaban.
+
 > [!WARNING]
-> **Fecha límite del taller:** domingo 29 de noviembre de 2026, 11:59 p. m. Después de esa hora los `push` ya no cambian la nota. Una primera entrega después del cierre queda con la etiqueta `⏰ Fuera de plazo`.
+> **Fechas límite:** Módulo 1, domingo 29 de noviembre de 2026; Módulo 2, domingo 17 de enero de 2027 (11:59 p. m.). Después de esa hora los `push` ya no cambian la nota de ese módulo. Una primera entrega después del cierre queda con la etiqueta `⏰ Fuera de plazo`.
 
 ---
 
@@ -213,6 +227,8 @@ Si **Sync fork** dice que hay conflictos, es porque modificaste un archivo que n
 - `package.json` y `package-lock.json`
 - `angular.json`, `tsconfig.json`, `tsconfig.app.json` y `tsconfig.spec.json`
 - `proxy.conf.json` (viene listo desde la Fase 4)
+- `fases/` y `backend/README.md`
+- En `backend/api-huella/`: `pom.xml`, `mvnw`, `mvnw.cmd`, `.mvn/` y `src/test/` (las pruebas del backend). Tú escribes solo en `backend/api-huella/src/main/`.
 
 **Si los modificas:** tu PR queda con la etiqueta `⚠️ Revisar` y la profe lo revisa a mano. La nota se calcula igual, **con las pruebas originales**: cambiarlas no sube la nota.
 
@@ -266,6 +282,18 @@ Git no sabe tu nombre. Ejecuta una sola vez (con tus datos):
 git config --global user.name "Tu Nombre"
 git config --global user.email "tu-correo@ejemplo.com"
 ```
+
+### "Tu backend no compiló: … línea …"
+
+Hay un error de Java en ese archivo y esa línea: un punto y coma, una llave o un `import` que falta. Para ver el detalle, desde `backend/api-huella/` corre `./mvnw compile` (en Windows, `mvnw.cmd compile`).
+
+### "Tu aplicación no arrancó: No encuentro HuellaApiApplication…"
+
+Cambiaste el paquete o el nombre de la clase principal. Debe ser `co.huellaamiga.api.HuellaApiApplication`.
+
+### "No pude ejecutar Maven (mvnw)" o "No encuentro Java"
+
+Instala el **JDK 21** y vuelve a abrir la terminal. Revisa con `java -version`.
 
 ### Error 403 al hacer `git push`
 Clonaste el repo de la profe en lugar de tu fork. Vuelve al Paso 2 con la URL de **tu** fork.

@@ -1,4 +1,22 @@
-# 🔌 Backend del Módulo 1 · `api-modulo1`
+# 🔌 Backend de Huella Amiga
+
+## Módulo 2 · Tu propio backend: `api-huella/`
+
+Desde la **Fase 5** escribes tu backend en **Spring Boot**, en la carpeta `api-huella/`. Ya trae el arranque (`HuellaApiApplication`), las mascotas en memoria (`MascotaRepositorio`) y los modelos de las solicitudes. Tú escribes los controladores, el servicio y el manejo de errores. El contrato está en `fases/FASE-5.md`.
+
+```bash
+cd backend/api-huella
+./mvnw spring-boot:run
+```
+
+En Windows: `mvnw.cmd spring-boot:run`. Queda en `http://localhost:8080`, el mismo puerto de antes: el proxy de Angular no cambia.
+
+Escribe solo en `api-huella/src/main/`. No modifiques `pom.xml`, `mvnw`, `mvnw.cmd`, `.mvn/` ni `src/test/` (ahí están las pruebas del backend).
+
+---
+
+## Módulo 1 · `api-modulo1` (ya no se usa desde la Fase 5)
+
 
 Backend pequeño en **Spring Boot** con los datos en memoria. Lo usas en la **Fase 4** para ver tu portal de Huella Amiga funcionando con una API de verdad. **No lo modifiques**: es parte del material del taller.
 
