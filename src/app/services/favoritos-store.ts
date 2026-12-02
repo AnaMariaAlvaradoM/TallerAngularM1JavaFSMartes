@@ -17,17 +17,19 @@ export class FavoritosStore {
     alternar(id: number): void {
         this.ids.update((items) => {
           const yaEsta = items.some((item) => item === id);
-      
           if (yaEsta) {
             return items.filter((item) => item !== id);
           }
-      
           return [...items, id];
         });
       }
 
     esFavorita(num: number): boolean {
         return this.ids().some((item) => item === num);
+    }
+
+    vaciar(): void {
+      this.ids.set([]);
     }
 
 }

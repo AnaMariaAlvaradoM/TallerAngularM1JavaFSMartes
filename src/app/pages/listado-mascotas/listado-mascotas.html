@@ -24,13 +24,19 @@
       </div-->
     </div>
 
-    <p data-testid="total-mascotas" class="listado__total">{{mascotasFiltrados().length}}  de {{ mascotas.length }} mascotas.</p>
-    
-    <div class="listado__grilla">
+    @if (cargando()) {
+      <p data-testid="cargando" class="mensaje">Cargando listado de mascotas…</p>
+    } @else if (error()) {
+      <p data-testid="mensaje-error" class="mensaje mensaje--error">{{ error() }}</p>
+    } @else {
+      <p class="listado__total">{{ mascotasFiltrados().length }} de {{ mascotas().length }} mascotas</p>
+  
+      <div class="listado__grilla">
         @for (mascota of mascotasFiltrados(); track mascota.id) {
           <app-tarjeta-mascota [mascota]="mascota" [esFavorita]="favorito.esFavorita(mascota.id)" (favoritoAlternado)="favorito.alternar(mascota.id)" />
         } @empty {
-          <p data-testid="sin-mascotas" class="listado__vacio">Ninguna mascota coincide con la búsqueda.</p>
+          <p class="listado__vacio">Ningún evento coincide con tu búsqueda.</p>
         }
-    </div>
+      </div>
+    }
 </section>
