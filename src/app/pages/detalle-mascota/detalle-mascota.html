@@ -1,5 +1,17 @@
 <main class="contenedor">
-  @if (mascota(); as mascotaEncontrada) {
+  @if (cargando()) {
+    <p class="mensaje" data-testid="cargando">Cargando mascota…</p>
+  } @else if (error()) {
+    <p class="mensaje mensaje--error" data-testid="mensaje-error">
+      {{ error() }}
+    </p>
+  } @else if (noEncontrada()) {
+    <section class="mensaje">
+      <h2 data-testid="mascota-no-encontrada">Mascota no encontrada</h2>
+      <p>No encontramos una mascota con ese identificador.</p>
+      <a class="boton" routerLink="/mascotas" data-testid="volver-listado"> Volver al listado </a>
+    </section>
+  } @else if (mascota(); as mascotaEncontrada) {
     <article class="tarjeta">
       <p class="tarjeta__dato">{{ mascotaEncontrada.especie }}</p>
       <h2 class="tarjeta__nombre" data-testid="detalle-nombre">
@@ -13,11 +25,61 @@
         {{ mascotaEncontrada.adoptada ? 'Adoptada' : 'Disponible' }}
       </p>
     </article>
-  } @else {
-    <section class="mensaje">
-      <h2 data-testid="mascota-no-encontrada">Mascota no encontrada</h2>
-      <p>No encontramos una mascota con ese identificador.</p>
-      <a class="boton" routerLink="/mascotas" data-testid="volver-listado"> Volver al listado </a>
+
+    <section class="tarjeta" aria-labelledby="titulo-solicitud">
+      <h2 class="tarjeta__nombre" id="titulo-solicitud">Solicitar adopción</h2>
+
+      <label class="campo">
+        Nombre completo
+        <input
+          type="text"
+          data-testid="input-nombre"
+          [value]="nombreCompleto()"
+          (input)="actualizarNombre($event)"
+        />
+      </label>
+
+      <label class="campo">
+        Correo electrónico
+        <input
+          type="email"
+          data-testid="input-correo"
+          [value]="correo()"
+          (input)="actualizarCorreo($event)"
+        />
+      </label>
+
+      <label class="campo">
+        ¿Por qué quieres adoptar esta mascota?
+        <textarea
+          rows="4"
+          data-testid="input-motivo"
+          [value]="motivo()"
+          (input)="actualizarMotivo($event)"
+        ></textarea>
+      </label>
+
+      <button
+        class="boton"
+        type="button"
+        data-testid="enviar-solicitud"
+        [disabled]="!formularioValido() || enviandoSolicitud()"
+        (click)="enviarSolicitud()"
+      >
+        {{ enviandoSolicitud() ? 'Enviando…' : 'Enviar solicitud' }}
+      </button>
+
+      @if (solicitudExitosa()) {
+        <p class="mensaje mensaje--exito" data-testid="solicitud-exitosa">
+          Tu solicitud fue enviada correctamente.
+        </p>
+      }
+
+      @if (errorSolicitud()) {
+        <p class="mensaje mensaje--error" data-testid="mensaje-error">
+          {{ errorSolicitud() }}
+        </p>
+      }
     </section>
   }
 </main>

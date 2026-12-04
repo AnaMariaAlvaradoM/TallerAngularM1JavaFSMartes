@@ -2,43 +2,51 @@
   <section aria-labelledby="titulo-listado">
     <h2 class="listado__titulo" id="titulo-listado">Mascotas que buscan hogar</h2>
 
-    <div class="filtros">
-      <input
-        class="filtros__buscador"
-        type="search"
-        placeholder="Buscar por nombre"
-        aria-label="Buscar mascota por nombre"
-        data-testid="buscador"
-        [value]="busqueda()"
-        (input)="actualizarBusqueda($event)"
-      />
-      <label class="filtros__casilla">
+    @if (cargando()) {
+      <p class="mensaje" data-testid="cargando">Cargando mascotas…</p>
+    } @else if (error()) {
+      <p class="mensaje mensaje--error" data-testid="mensaje-error">
+        {{ error() }}
+      </p>
+    } @else {
+      <div class="filtros">
         <input
-          type="checkbox"
-          data-testid="solo-disponibles"
-          [checked]="soloDisponibles()"
-          (change)="actualizarSoloDisponibles($event)"
+          class="filtros__buscador"
+          type="search"
+          placeholder="Buscar por nombre"
+          aria-label="Buscar mascota por nombre"
+          data-testid="buscador"
+          [value]="busqueda()"
+          (input)="actualizarBusqueda($event)"
         />
-        Solo disponibles
-      </label>
-    </div>
+        <label class="filtros__casilla">
+          <input
+            type="checkbox"
+            data-testid="solo-disponibles"
+            [checked]="soloDisponibles()"
+            (change)="actualizarSoloDisponibles($event)"
+          />
+          Solo disponibles
+        </label>
+      </div>
 
-    <p class="listado__total" data-testid="total-mascotas">
-      {{ mascotasFiltradas().length }} mascotas encontradas
-    </p>
+      <p class="listado__total" data-testid="total-mascotas">
+        {{ mascotasFiltradas().length }} mascotas encontradas
+      </p>
 
-    <div class="listado__grilla">
-      @for (mascota of mascotasFiltradas(); track mascota.id) {
-        <app-tarjeta-mascota
-          [mascota]="mascota"
-          [esFavorita]="favoritos.esFavorita(mascota.id)"
-          (favoritoAlternado)="favoritos.alternar($event)"
-        />
-      } @empty {
-        <p class="listado__vacio" data-testid="sin-mascotas">
-          No hay mascotas disponibles en este momento.
-        </p>
-      }
-    </div>
+      <div class="listado__grilla">
+        @for (mascota of mascotasFiltradas(); track mascota.id) {
+          <app-tarjeta-mascota
+            [mascota]="mascota"
+            [esFavorita]="favoritos.esFavorita(mascota.id)"
+            (favoritoAlternado)="favoritos.alternar($event)"
+          />
+        } @empty {
+          <p class="listado__vacio" data-testid="sin-mascotas">
+            No hay mascotas disponibles en este momento.
+          </p>
+        }
+      </div>
+    }
   </section>
 </main>

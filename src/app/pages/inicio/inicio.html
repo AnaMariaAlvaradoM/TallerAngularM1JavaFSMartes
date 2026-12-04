@@ -3,15 +3,23 @@
     <h2 class="listado__titulo" id="titulo-inicio">Encuentra a tu nuevo mejor amigo</h2>
     <p class="listado__total">Conoce algunas de las mascotas que todavía buscan un hogar.</p>
 
-    <div class="listado__grilla">
-      @for (mascota of mascotasDestacadas; track mascota.id) {
-        <app-tarjeta-mascota
-          [mascota]="mascota"
-          [esFavorita]="favoritos.esFavorita(mascota.id)"
-          (favoritoAlternado)="favoritos.alternar($event)"
-        />
-      }
-    </div>
+    @if (cargando()) {
+      <p class="mensaje" data-testid="cargando">Cargando mascotas…</p>
+    } @else if (error()) {
+      <p class="mensaje mensaje--error" data-testid="mensaje-error">
+        {{ error() }}
+      </p>
+    } @else {
+      <div class="listado__grilla">
+        @for (mascota of mascotasDestacadas(); track mascota.id) {
+          <app-tarjeta-mascota
+            [mascota]="mascota"
+            [esFavorita]="favoritos.esFavorita(mascota.id)"
+            (favoritoAlternado)="favoritos.alternar($event)"
+          />
+        }
+      </div>
+    }
 
     <p class="tarjeta__acciones">
       <a class="boton" routerLink="/mascotas" data-testid="ir-a-mascotas">

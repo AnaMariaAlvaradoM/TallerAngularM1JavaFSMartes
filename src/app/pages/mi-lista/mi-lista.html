@@ -3,18 +3,26 @@
     <h2 class="listado__titulo" id="titulo-mi-lista">Mi lista</h2>
     <p class="listado__total">{{ mascotasFavoritas().length }} mascotas seleccionadas</p>
 
-    <div class="listado__grilla">
-      @for (mascota of mascotasFavoritas(); track mascota.id) {
-        <app-tarjeta-mascota
-          [mascota]="mascota"
-          [esFavorita]="true"
-          (favoritoAlternado)="favoritos.alternar($event)"
-        />
-      } @empty {
-        <p class="listado__vacio" data-testid="lista-vacia">
-          Todavía no has agregado mascotas a tu lista.
-        </p>
-      }
-    </div>
+    @if (cargando()) {
+      <p class="mensaje" data-testid="cargando">Cargando mascotas…</p>
+    } @else if (error()) {
+      <p class="mensaje mensaje--error" data-testid="mensaje-error">
+        {{ error() }}
+      </p>
+    } @else {
+      <div class="listado__grilla">
+        @for (mascota of mascotasFavoritas(); track mascota.id) {
+          <app-tarjeta-mascota
+            [mascota]="mascota"
+            [esFavorita]="true"
+            (favoritoAlternado)="favoritos.alternar($event)"
+          />
+        } @empty {
+          <p class="listado__vacio" data-testid="lista-vacia">
+            Todavía no has agregado mascotas a tu lista.
+          </p>
+        }
+      </div>
+    }
   </section>
 </main>
