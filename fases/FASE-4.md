@@ -1,6 +1,6 @@
 # 🐾 Fase 4 · API real, refactor y entrega
 
-**Taller Módulo 1 · Huella Amiga** · Se publica: martes 17 de noviembre · **Cierre del taller: domingo 29 de noviembre, 11:59 p. m.**
+**Taller Módulo 1 · Huella Amiga** · Se publica: martes 17 de noviembre · **Cierre del taller: martes 12 de enero de 2027, 11:59 p. m. (plazo ampliado)**
 
 ---
 
@@ -171,7 +171,7 @@ Y en el navegador, con el backend corriendo y `ng serve`:
 2. Tu Pull Request se actualiza solo: **no abras otro**.
 3. Revisa la nota en el comentario del PR.
 
-**Cierre del taller:** domingo 29 de noviembre, 11:59 p. m. A esa hora la nota se congela: lo que subas después ya no la cambia.
+**Cierre del taller:** martes 12 de enero de 2027, 11:59 p. m. (plazo ampliado). A esa hora la nota se congela: lo que subas después ya no la cambia.
 
 ---
 
