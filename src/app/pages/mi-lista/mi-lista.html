@@ -1,0 +1,49 @@
+<section class="favorito">
+  <h2 class="listado__titulo">Mis favoritas</h2>
+  <div class="listado__grilla">
+    @if (codigoSolicitud()) {
+      <p class="mensaje mensaje--exito">
+        ¡Listo! Tu solciitud quedó confirmada con el código {{ codigoSolicitud() }}.
+      </p>
+    }
+    @for (item of favorito.mascotasFavoritas(); track item.id) {
+      <!--app-tarjeta-mascota [mascota]="item" [esFavorita]="true" (favoritoAlternado)="favorito.alternar(item.id)" /-->
+      <div class="favorito__fila">
+        <p class="favorito__nombre">{{ item.mascota.nombre }}</p>
+        <p class="favorito__edad">{{ item.edad }}</p>
+        <button type="button" class="boton boton--secundario" (click)="favorito.alternar(item.id)">
+          Quitar
+        </button>
+      </div>
+    } @empty {
+      <p data-testid="lista-vacia" class="listado__vacio">Todavía no tienes favoritas.</p>
+      <a class="boton portada__boton" routerLink="/mascotas">Ir al listado</a>
+    }
+  </div>
+    @if (favorito.total() > 0) {
+      <p class="favorito__total">
+        Favoritas: {{ favorito.total() }}
+      </p>
+
+      <div class="solicitud">
+        <label data-testid="input-nombre" class="campo">
+          Nombre completo
+          <input  #nombre (input)="nombreCompleto.set(nombre.value)" />
+        </label>
+        <label data-testid="input-correo" class="campo">
+          Correo
+          <input #email type="email" (input)="correo.set(email.value)" />
+        </label>
+        <label data-testid="input-motivo" class="campo">
+          Motivo
+          <textarea #motivo  (input)="motivo.set(motivo.value)" />
+        </label>
+        @if (errorSolicitud()) {
+          <p class="mensaje mensaje--error">{{ errorSolicitud() }}</p>
+        }
+        <button data-testid="enviar-solicitud" type="button" class="boton" [disabled]="!formularioCompleto() || enviando()" (click)="enviarSolicitud()">
+          {{ enviando() ? 'Enviando…' : 'Solicitar' }}
+        </button>
+      </div>
+    }
+</section>
