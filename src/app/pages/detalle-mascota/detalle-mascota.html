@@ -1,4 +1,7 @@
-@if (mascotaActual(); as mascota) {
+@if (cargando()) {
+<p class="mensaje" data-testid="cargando">Cargando...</p>
+}
+@else if (mascotaActual(); as mascota) {
 <section class="tarjeta">
     <h2 data-testid="detalle-nombre" class="tarjeta__nombre">{{ mascota.nombre }}</h2>
     <p class="tarjeta__dato">{{ mascota.especie }}</p>
@@ -8,12 +11,48 @@
         <a class="boton boton--secundario" routerLink="/mascotas">Volver al listado</a>
     </div>
 </section>
+@if (!mascota.adoptada) {
+<section class="tarjeta">
+    <h3 class="listado__titulo">Solicitar adopción</h3>
+    @if (solicitudExitosa()) {
+    <p class="mensaje mensaje--exito" data-testid="solicitud-exitosa">¡Tu solicitud de adopción fue enviada con éxito!</p>
+    } @else {
+    <div class="campo">
+        <label for="input-nombre">Nombre completo</label>
+        <input id="input-nombre" #campoNombre type="text" placeholder="Nombre completo" data-testid="input-nombre"
+            [value]="nombreCompleto()" (input)="nombreCompleto.set(campoNombre.value)" />
+    </div>
+    <div class="campo">
+        <label for="input-correo">Correo electrónico</label>
+        <input id="input-correo" #campoCorreo type="email" placeholder="Correo electrónico" data-testid="input-correo"
+            [value]="correo()" (input)="correo.set(campoCorreo.value)" />
+    </div>
+    <div class="campo">
+        <label for="input-motivo">Motivo de adopción</label>
+        <textarea id="input-motivo" #campoMotivo rows="3" placeholder="¿Por qué quieres adoptar a esta mascota?"
+            data-testid="input-motivo" [value]="motivo()" (input)="motivo.set(campoMotivo.value)"></textarea>
+    </div>
+    @if (errorEnvio()) {
+    <p class="mensaje mensaje--error">{{ errorEnvio() }}</p>
+    }
+    <button type="button" class="boton" data-testid="enviar-solicitud"
+        [disabled]="!formularioValido() || enviando()" (click)="enviarSolicitud()">
+        {{ enviando() ? 'Enviando...' : 'Enviar solicitud' }}
+    </button>
+    }
+</section>
+} @else {
+<p class="mensaje">Esta mascota ya encontró hogar y no recibe nuevas solicitudes.</p>
+}
+} @else if (error()) {
+<p class="mensaje mensaje--error" data-testid="mensaje-error">Error al cargar la mascota: {{ error() }}</p>
 } @else {
 <section class="tarjeta mensaje mensaje--error">
     <h2 data-testid="mascota-no-encontrada" class="listado__titulo">Mascota no encontrada</h2>
     <p class="tarjeta__descripcion">En Huella Amiga no hay ninguna mascota con el número {{ id() }}</p>
     <div class="tarjeta__acciones">
-        <a data-testid="volver-listado" class="boton boton--secundario" routerLink="/mascotas">Ver el listado de mascotas</a>
+        <a data-testid="volver-listado" class="boton boton--secundario" routerLink="/mascotas">Ver el listado de
+            mascotas</a>
     </div>
 </section>
 }
