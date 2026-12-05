@@ -25,5 +25,10 @@ export const routes: Routes = [
 
   title: 'Huella Amiga · Mi lista',
 },
+{
+  path: 'mis-solicitudes',
+  loadComponent: () => import('./pages/mis-solicitudes/mis-solicitudes').then((m) => m.MisSolicitudes),
+  title: 'Mis solicitudes',
+},
 { path: '**', component: NoEncontrada, title: 'Huella Amiga · Página no encontrada' },
 ];

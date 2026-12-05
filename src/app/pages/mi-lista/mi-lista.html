@@ -7,6 +7,7 @@
   } @else {
     @for (mascota of seleccionadas(); track mascota.id) {
       <app-tarjeta-mascota [mascota]="mascota" [esFavorita]="true" (favoritoAlternado)="favoritos.alternar($event)" />
+      <button type="button" class="boton boton--secundario" [attr.aria-label]="'Eliminar a ' + mascota.nombre + ' de mi lista'" (click)="favoritos.alternar(mascota.id)">Eliminar de mi lista</button>
     } @empty {
       <p class="listado__vacio" data-testid="lista-vacia">Todavía no tienes mascotas en tu lista.</p>
       <a class="boton portada__boton" routerLink="/mascotas">Ver las mascotas</a>
