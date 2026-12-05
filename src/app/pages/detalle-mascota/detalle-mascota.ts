@@ -222,7 +222,8 @@ export class DetalleMascota implements OnChanges, OnInit {
       },
       error: (err: HttpErrorResponse) => {
         this.enviando.set(false);
-        this.errorSolicitud.set(mensajeDeError(err));
+        const mensajeServidor = err.error?.mensaje;
+        this.errorSolicitud.set(mensajeServidor ?? mensajeDeError(err));
       },
     });
   }

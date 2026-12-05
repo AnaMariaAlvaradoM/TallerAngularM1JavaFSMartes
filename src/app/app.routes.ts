@@ -23,6 +23,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/mi-lista/mi-lista').then((m) => m.MiLista),
   },
   {
+    path: 'mis-solicitudes',
+    loadComponent: () => import('./pages/mis-solicitudes/mis-solicitudes').then(m => m.MisSolicitudes),
+    title: 'Mis solicitudes',
+  },
+  {
     path: '**',
     component: NoEncontrada,
     title: 'Página no encontrada',
