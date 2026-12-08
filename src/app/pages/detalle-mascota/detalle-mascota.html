@@ -1,0 +1,19 @@
+@if (cargando()) {
+  <p data-testid="cargando" class="mensaje">Cargando el detalle de la mascota…</p>
+} @else if (mascotaActual(); as mascota) {
+  <section class="detalle">
+    <a class="detalle__volver" routerLink="/mascotas">← Volver al listado</a>
+    <app-tarjeta-mascota [mascota]="mascota" (mascotaAgregada)="favorito.alternar(mascota.id)" />
+  </section>
+} @else if (error()) {
+  <section class="aviso">
+    <p data-testid="mensaje-error" class="mensaje mensaje--error">{{ error() }}</p>
+    <a class="boton" routerLink="/mascotas">Volver al listado</a>
+  </section>
+} @else {
+  <section class="aviso">
+    <h2>Mascota no encontrada</h2>
+    <p data-testid="mascota-no-encontrada" >En Huellas no hay ninguna mascota con el número {{ id() }}.</p>
+    <a class="boton" routerLink="/mascotas">Ver el listado</a>
+  </section>
+}

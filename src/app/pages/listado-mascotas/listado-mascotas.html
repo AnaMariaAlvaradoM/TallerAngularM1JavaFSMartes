@@ -1,0 +1,42 @@
+<section class="listado">
+    <h2 class="listado__titulo"></h2>
+
+    <div class="filtros">
+      <input data-testid="buscador"
+        #campo
+        class="filtros__buscador"
+        type="search"
+        placeholder="Busca por nombre"
+        (input)="busqueda.set(campo.value)"
+      />
+      <input data-testid="solo-disponibles"
+        #check
+        class="filtros__casilla"
+        type="checkbox"
+        (input)="soloDisponibles.set(check.checked)"
+      />
+      <!--div class="filtros__categorias">
+        @for (opcion of especies; track opcion) {
+          <button type="button" class="filtros__chip" [class.activo]="especie() === opcion" (click)="especie.set(opcion)">
+            {{ opcion }}
+          </button>
+        }
+      </div-->
+    </div>
+
+    @if (cargando()) {
+      <p data-testid="cargando" class="mensaje">Cargando listado de mascotas…</p>
+    } @else if (error()) {
+      <p data-testid="mensaje-error" class="mensaje mensaje--error">{{ error() }}</p>
+    } @else {
+      <p class="listado__total">{{ mascotasFiltrados().length }} de {{ mascotas().length }} mascotas</p>
+  
+      <div class="listado__grilla">
+        @for (mascota of mascotasFiltrados(); track mascota.id) {
+          <app-tarjeta-mascota [mascota]="mascota" [esFavorita]="favorito.esFavorita(mascota.id)" (favoritoAlternado)="favorito.alternar(mascota.id)" />
+        } @empty {
+          <p class="listado__vacio">Ningún evento coincide con tu búsqueda.</p>
+        }
+      </div>
+    }
+</section>
