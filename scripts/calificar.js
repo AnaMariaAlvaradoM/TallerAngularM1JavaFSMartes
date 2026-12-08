@@ -432,8 +432,12 @@ if (porModulo) {
   ejercicios = CONFIG.ejercicios.filter((e) => e.id === filtro || e.id.startsWith(`${filtro}.`));
   titulo = ejercicios.length ? nombreModulo(moduloDe(ejercicios[0])) : "";
 } else {
-  ejercicios = CONFIG.ejercicios.filter((e) => !MODULO_ACTIVO || moduloDe(e) === MODULO_ACTIVO);
-  titulo = MODULO_ACTIVO ? nombreModulo(MODULO_ACTIVO) : "Taller";
+  // En GitHub se califican todos los módulos que siguen abiertos (fecha límite sin pasar),
+  // para que cada uno actualice su propia nota. En tu computador, solo el módulo activo.
+  const abiertos = (CONFIG.modulos || []).filter((m) => !m.fechaLimite || new Date() <= new Date(m.fechaLimite)).map((m) => m.numero);
+  const activos = EN_GITHUB && abiertos.length ? abiertos : MODULO_ACTIVO ? [MODULO_ACTIVO] : null;
+  ejercicios = CONFIG.ejercicios.filter((e) => !activos || activos.includes(moduloDe(e)));
+  titulo = activos ? activos.map(nombreModulo).join(" + ") : "Taller";
 }
 if (ejercicios.length === 0) {
   const ids = [...CONFIG.ejercicios.map((e) => e.id), ...(CONFIG.modulos || []).map((m) => `M${m.numero}`)];

@@ -35,7 +35,7 @@ Hay dos tipos en este taller:
 | 1 | Mar 20 oct | Base y componentes | [`fases/FASE-1.md`](fases/FASE-1.md) | Lun 2 nov · 11:59 p. m. |
 | 2 | Mar 3 nov | Navegación | [`fases/FASE-2.md`](fases/FASE-2.md) | Lun 9 nov · 11:59 p. m. |
 | 3 | Mar 10 nov | Estado compartido + revisión entre pares | [`fases/FASE-3.md`](fases/FASE-3.md) | Lun 16 nov · 11:59 p. m. |
-| 4 | Mar 17 nov | API real, refactor y entrega | [`fases/FASE-4.md`](fases/FASE-4.md) | Dom 29 nov · 11:59 p. m. (cierre) |
+| 4 | Mar 17 nov | API real, refactor y entrega | [`fases/FASE-4.md`](fases/FASE-4.md) | Mar 12 ene · 11:59 p. m. (cierre, plazo ampliado) |
 
 ### Módulo 2 · Tu propio backend en Spring Boot + login con JWT
 
@@ -197,7 +197,7 @@ Para subir la nota: corrige, prueba con `npm run calificar` y vuelve a hacer `gi
 En el Módulo 2 aparece además la etiqueta `Nota M2 X.X` y un comentario nuevo con la tabla de las Fases 5 a 8. La etiqueta y el comentario del Módulo 1 se quedan como estaban.
 
 > [!WARNING]
-> **Fechas límite:** Módulo 1, domingo 29 de noviembre de 2026; Módulo 2, domingo 17 de enero de 2027 (11:59 p. m.). Después de esa hora los `push` ya no cambian la nota de ese módulo. Una primera entrega después del cierre queda con la etiqueta `⏰ Fuera de plazo`.
+> **Fechas límite:** Módulo 1, martes 12 de enero de 2027 (plazo ampliado); Módulo 2, domingo 17 de enero de 2027 (11:59 p. m.). Después de esa hora los `push` ya no cambian la nota de ese módulo. Una primera entrega después del cierre queda con la etiqueta `⏰ Fuera de plazo`.
 
 ---
 
