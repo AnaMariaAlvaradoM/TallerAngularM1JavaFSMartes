@@ -42,7 +42,7 @@ Hay dos tipos en este taller:
 | Fase | Se publica | Tema | Enunciado | Checkpoint |
 |---|---|---|---|---|
 | 5 | Mar 1 dic | Tu propio backend y retirar una solicitud | [`fases/FASE-5.md`](fases/FASE-5.md) | Lun 7 dic · 11:59 p. m. |
-| 6 | Mar 8 dic | Los adoptantes ingresan (login con JWT) | `fases/FASE-6.md` | Lun 14 dic · 11:59 p. m. |
+| 6 | Mar 8 dic | Los adoptantes ingresan (login con JWT) | [`fases/FASE-6.md`](fases/FASE-6.md) | Lun 14 dic · 11:59 p. m. |
 | 7 | Mar 15 dic | Cada adoptante, sus solicitudes | `fases/FASE-7.md` | Lun 11 ene · 11:59 p. m. |
 | 8 | Mar 12 ene | Entrega profesional del login | `fases/FASE-8.md` | Dom 17 ene · 11:59 p. m. (cierre) |
 
@@ -137,6 +137,7 @@ Desde la carpeta del repo:
 |---|---|
 | `npm run calificar` | El módulo actual (la nota que cuenta) |
 | `npm run calificar -- 5` | Solo la Fase 5 |
+| `npm run calificar -- 6` | Solo la Fase 6 |
 | `npm run calificar -- 5.4` | Solo la parte 5.4 (más rápido mientras corriges) |
 | `npm run calificar -- M1` | Todo el Módulo 1 (solo para mirar) |
 
