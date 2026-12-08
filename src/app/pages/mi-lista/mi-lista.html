@@ -3,14 +3,14 @@
   <div class="listado__grilla">
     @if (codigoSolicitud()) {
       <p class="mensaje mensaje--exito">
-        ¡Listo! Tu solciitud quedó confirmada con el código {{ codigoSolicitud() }}.
+        ¡Listo! Tu solicitud quedó confirmada con el código {{ codigoSolicitud() }}.
       </p>
     }
     @for (item of favorito.mascotasFavoritas(); track item.id) {
       <!--app-tarjeta-mascota [mascota]="item" [esFavorita]="true" (favoritoAlternado)="favorito.alternar(item.id)" /-->
       <div class="favorito__fila">
-        <p class="favorito__nombre">{{ item.mascota.nombre }}</p>
-        <p class="favorito__edad">{{ item.edad }}</p>
+        <p class="favorito__nombre">{{ item.nombre }}</p>
+        <p class="favorito__edad">{{ item.edadMeses }}</p>
         <button type="button" class="boton boton--secundario" (click)="favorito.alternar(item.id)">
           Quitar
         </button>
@@ -36,7 +36,7 @@
         </label>
         <label data-testid="input-motivo" class="campo">
           Motivo
-          <textarea #motivo  (input)="motivo.set(motivo.value)" />
+          <textarea #motivo  (input)="this.motivo.set(motivo.value)"></textarea>
         </label>
         @if (errorSolicitud()) {
           <p class="mensaje mensaje--error">{{ errorSolicitud() }}</p>

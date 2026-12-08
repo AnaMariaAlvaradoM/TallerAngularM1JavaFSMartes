@@ -21,3 +21,8 @@ No sé que es detector de angular viejo.
 **4. Qué cambié y cómo lo verifiqué** (documentación, pruebas, navegador):
 Agregue la lógica de edad en el ts de tarjeta-mascota y organice el html siguiendo el ejemplo de tarima.
 ---
+
+## Fase 5 
+**1. Qué le pedí a la IA (el prompt):**
+Al crear los archivos del backend, tenía confusión con los nombres, por lo que no compilaba y tenia errores. Le pregunte la razón de esos errores y me explico que estaba confundiendo las clases SolicitudAdopcion y SolicitudRegistrada por lo que lo estaba mezclando.
+Tuve errores con los datasets, la IA me ayudo a identificar la diferencia, estaba usando data-test-id y no data-testid

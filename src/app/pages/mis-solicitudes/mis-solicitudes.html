@@ -1,0 +1,20 @@
+<h2>Mis solicitudes</h2>
+
+@if (error()) {
+  <p data-testid="mensaje-error" role="alert">{{ error() }}</p>
+}
+
+@if (cargando()) {
+  <p>Cargando tus solicitudes…</p>
+} @else if (solicitudes().length === 0 && !error()) {
+  <p data-testid="sin-solicitudes">No tienes solicitudes activas.</p>
+} @else {
+  <ul>
+    @for (solicitud of solicitudes(); track solicitud.codigo) {
+      <li data-testid="solicitud">
+        <strong>#{{ solicitud.codigo }} · {{ solicitud.nombreMascota }}</strong>
+        <button data-testid="retirar"  type="button" (click)="retirar(solicitud)">Retirar</button>
+      </li>
+    }
+  </ul>
+}
