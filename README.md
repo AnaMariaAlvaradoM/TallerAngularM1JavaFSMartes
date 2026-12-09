@@ -35,14 +35,14 @@ Hay dos tipos en este taller:
 | 1 | Mar 20 oct | Base y componentes | [`fases/FASE-1.md`](fases/FASE-1.md) | Lun 2 nov · 11:59 p. m. |
 | 2 | Mar 3 nov | Navegación | [`fases/FASE-2.md`](fases/FASE-2.md) | Lun 9 nov · 11:59 p. m. |
 | 3 | Mar 10 nov | Estado compartido + revisión entre pares | [`fases/FASE-3.md`](fases/FASE-3.md) | Lun 16 nov · 11:59 p. m. |
-| 4 | Mar 17 nov | API real, refactor y entrega | [`fases/FASE-4.md`](fases/FASE-4.md) | Dom 29 nov · 11:59 p. m. (cierre) |
+| 4 | Mar 17 nov | API real, refactor y entrega | [`fases/FASE-4.md`](fases/FASE-4.md) | Mar 12 ene · 11:59 p. m. (cierre, plazo ampliado) |
 
 ### Módulo 2 · Tu propio backend en Spring Boot + login con JWT
 
 | Fase | Se publica | Tema | Enunciado | Checkpoint |
 |---|---|---|---|---|
 | 5 | Mar 1 dic | Tu propio backend y retirar una solicitud | [`fases/FASE-5.md`](fases/FASE-5.md) | Lun 7 dic · 11:59 p. m. |
-| 6 | Mar 8 dic | Los adoptantes ingresan (login con JWT) | `fases/FASE-6.md` | Lun 14 dic · 11:59 p. m. |
+| 6 | Mar 8 dic | Los adoptantes ingresan (login con JWT) | [`fases/FASE-6.md`](fases/FASE-6.md) | Lun 14 dic · 11:59 p. m. |
 | 7 | Mar 15 dic | Cada adoptante, sus solicitudes | `fases/FASE-7.md` | Lun 11 ene · 11:59 p. m. |
 | 8 | Mar 12 ene | Entrega profesional del login | `fases/FASE-8.md` | Dom 17 ene · 11:59 p. m. (cierre) |
 
@@ -137,6 +137,7 @@ Desde la carpeta del repo:
 |---|---|
 | `npm run calificar` | El módulo actual (la nota que cuenta) |
 | `npm run calificar -- 5` | Solo la Fase 5 |
+| `npm run calificar -- 6` | Solo la Fase 6 |
 | `npm run calificar -- 5.4` | Solo la parte 5.4 (más rápido mientras corriges) |
 | `npm run calificar -- M1` | Todo el Módulo 1 (solo para mirar) |
 
@@ -197,7 +198,7 @@ Para subir la nota: corrige, prueba con `npm run calificar` y vuelve a hacer `gi
 En el Módulo 2 aparece además la etiqueta `Nota M2 X.X` y un comentario nuevo con la tabla de las Fases 5 a 8. La etiqueta y el comentario del Módulo 1 se quedan como estaban.
 
 > [!WARNING]
-> **Fechas límite:** Módulo 1, domingo 29 de noviembre de 2026; Módulo 2, domingo 17 de enero de 2027 (11:59 p. m.). Después de esa hora los `push` ya no cambian la nota de ese módulo. Una primera entrega después del cierre queda con la etiqueta `⏰ Fuera de plazo`.
+> **Fechas límite:** Módulo 1, martes 12 de enero de 2027 (plazo ampliado); Módulo 2, domingo 17 de enero de 2027 (11:59 p. m.). Después de esa hora los `push` ya no cambian la nota de ese módulo. Una primera entrega después del cierre queda con la etiqueta `⏰ Fuera de plazo`.
 
 ---
 
