@@ -43,7 +43,7 @@ export const MASCOTAS: Mascota[] = [
   },
   {
     id: 6,
-    nombre: 'Canela',
+    nombre: 'Nube',
     especie: 'gato',
     edadMeses: 26,
     descripcion: 'Dormilona y mimosa, adora las siestas al sol.',
