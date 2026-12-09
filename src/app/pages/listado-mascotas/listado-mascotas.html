@@ -1,0 +1,43 @@
+<section class="listado">
+  <h2 class="listado__titulo">Mascotas en adopción</h2>
+
+  @if (cargando()) {
+    <p class="mensaje" data-testid="cargando">Cargando mascotas…</p>
+  } @else if (error(); as mensaje) {
+    <p class="mensaje mensaje--error" data-testid="mensaje-error">{{ mensaje }}</p>
+  } @else {
+    <div class="filtros">
+      <input
+        class="filtros__buscador"
+        type="search"
+        placeholder="Buscar por nombre…"
+        data-testid="buscador"
+        [value]="busqueda()"
+        (input)="busqueda.set($any($event.target).value)"
+      />
+      <label class="filtros__casilla">
+        <input
+          type="checkbox"
+          data-testid="solo-disponibles"
+          [checked]="soloDisponibles()"
+          (change)="soloDisponibles.set($any($event.target).checked)"
+        />
+        Solo disponibles
+      </label>
+    </div>
+
+    <p class="listado__total" data-testid="total-mascotas">{{ filtradas().length }} mascotas buscan hogar</p>
+
+    <div class="listado__grilla">
+      @for (mascota of filtradas(); track mascota.id) {
+        <app-tarjeta-mascota
+          [mascota]="mascota"
+          [esFavorita]="favoritos.esFavorita(mascota.id)"
+          (favoritoAlternado)="favoritos.alternar($event)"
+        />
+      } @empty {
+        <p class="listado__vacio" data-testid="sin-mascotas">No hay mascotas que coincidan con tu búsqueda.</p>
+      }
+    </div>
+  }
+</section>
