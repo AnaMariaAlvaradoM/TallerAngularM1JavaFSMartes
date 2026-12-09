@@ -1,0 +1,23 @@
+<section class="carrito">
+  <h2 class="listado__titulo">Mis solicitudes</h2>
+  @if (error()) {
+    <p class="mensaje mensaje--error" data-testid="mensaje-error">{{ error() }}</p>
+  }
+  @if (cargando()) {
+    <p class="mensaje">Cargando las solicitudes…</p>
+  } @else {
+    @for (solicitud of solicitudes(); track solicitud.codigo) {
+      <article class="tarjeta" data-testid="solicitud">
+        <h3 class="tarjeta__nombre">{{ solicitud.nombreMascota }}</h3>
+        <p class="tarjeta__dato">{{ solicitud.codigo }}</p>
+        <div class="tarjeta__acciones">
+          <button type="button" class="boton boton--secundario" data-testid="retirar" [disabled]="retirando().includes(solicitud.codigo)" (click)="retirar(solicitud.codigo)">Retirar</button>
+        </div>
+      </article>
+    } @empty {
+      @if (!error()) {
+        <p class="listado__vacio" data-testid="sin-solicitudes">Aún no has enviado solicitudes.</p>
+      }
+    }
+  }
+</section>

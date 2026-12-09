@@ -1,0 +1,12 @@
+<header class="encabezado">
+  <h1 class="encabezado__marca" data-testid="titulo-app">🐾 {{ nombreApp }}</h1>
+  <p class="encabezado__eslogan">{{ eslogan }}</p>
+  <nav class="encabezado__nav">
+    <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+    <a routerLink="/mascotas" routerLinkActive="activo">Mascotas</a>
+    <a routerLink="/mi-lista" routerLinkActive="activo">
+      Mi lista <span class="encabezado__contador" data-testid="contador-favoritas">{{ favoritos.total() }}</span>
+    </a>
+    <a routerLink="/mis-solicitudes" routerLinkActive="activo">Mis solicitudes</a>
+  </nav>
+</header>
