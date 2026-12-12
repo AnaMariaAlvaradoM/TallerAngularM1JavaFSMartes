@@ -16,7 +16,12 @@ public class MensajeDeError{
     }
 
     @ExceptionHandler(SolicitudInvalidaException.class)
-    public ResponseEntity<Map<String, String>> solicitudInvalida(SolicitudInvalidaException error) {
-    return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("mensaje", error.getMessage()));
-}
+        public ResponseEntity<Map<String, String>> solicitudInvalida(SolicitudInvalidaException error) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("mensaje", error.getMessage()));
+    }
+
+    @ExceptionHandler(NoAutenticadoException.class)
+        public ResponseEntity<Map<String, String>> noAutenticado(NoAutenticadoException error) {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("mensaje", error.getMessage()));
+    }
 }

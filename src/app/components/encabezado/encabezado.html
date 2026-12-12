@@ -21,6 +21,16 @@
       </span>
     </a>
     <a routerLink="/mis-solicitudes" routerLinkActive="activo">Mis solicitudes</a>
+    @if (auth.usuario(); as usuario) {
+      <span class="encabezado__saludo" data-testid="saludo">
+        Hola, {{ usuario.nombre.split(' ')[0] }}
+      </span>
+      <button class="encabezado__salir" type="button" data-testid="salir" (click)="auth.salir()">
+        Salir
+      </button>
+    } @else {
+      <a routerLink="/login">Ingresar</a>
+    }
   </nav>
 </header>
 

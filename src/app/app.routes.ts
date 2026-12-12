@@ -28,6 +28,11 @@ export const routes: Routes = [
     title: 'Mis solicitudes',
   },
   {
+    path: 'login',
+    loadComponent: () => import('./pages/login/login').then((m) => m.Login),
+    title: 'Ingresar',
+  },
+  {
     path: '**',
     component: NoEncontrada,
     title: 'Página no encontrada',

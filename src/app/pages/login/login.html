@@ -1,0 +1,57 @@
+<section class="login">
+  <div class="login__tarjeta">
+    <div class="login__encabezado">
+      <span class="login__icono" aria-hidden="true">🐾</span>
+      <p class="login__eyebrow">Huella Amiga</p>
+      <h2>Ingresar</h2>
+      <p class="login__descripcion">Ingresa con tu cuenta para continuar.</p>
+    </div>
+
+    <form class="login__formulario">
+      <div class="campo">
+        <label for="correo">Correo</label>
+        <input
+          id="correo"
+          name="correo"
+          #email
+          type="email"
+          autocomplete="email"
+          placeholder="tu-correo@ejemplo.com"
+          [value]="correo()"
+          (input)="correo.set(email.value)"
+          data-testid="input-correo"
+        />
+      </div>
+
+      <div class="campo">
+        <label for="contrasena">Contraseña</label>
+        <input
+          id="contrasena"
+          name="contrasena"
+          #clave
+          type="password"
+          autocomplete="current-password"
+          placeholder="Tu contraseña"
+          [value]="contrasena()"
+          (input)="contrasena.set(clave.value)"
+          data-testid="input-contrasena"
+        />
+      </div>
+
+      @if (error()) {
+        <p class="mensaje mensaje--error login__error" data-testid="mensaje-error" role="alert">
+          {{ error() }}
+        </p>
+      }
+
+      <button
+        class="boton login__boton"
+        data-testid="ingresar"
+        type="button"
+        (click)="ingresar()"
+      >
+        Ingresar
+      </button>
+    </form>
+  </div>
+</section>
