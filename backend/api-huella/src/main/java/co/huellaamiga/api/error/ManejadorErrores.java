@@ -8,14 +8,14 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @RestControllerAdvice
 public class ManejadorErrores {
+
     @ExceptionHandler(RecursoNoEncontradoException.class)
     public ResponseEntity<Map<String, String>> noEncontrado(RecursoNoEncontradoException error) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("mensaje", error.getMessage()));
     }
 
-    @ExceptionHandler(DatoInvalidoException.class)
-    public ResponseEntity<Map<String, String>> DatoInvalido(DatoInvalidoException error) {
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                .body(Map.of("mensaje", error.getMessage()));
+    @ExceptionHandler(NoAutenticadoException.class)
+    public ResponseEntity<Map<String, String>> noAutenticado(NoAutenticadoException error) {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("mensaje", error.getMessage()));
     }
 }

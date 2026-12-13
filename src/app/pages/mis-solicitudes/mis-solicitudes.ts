@@ -30,7 +30,7 @@ export class MisSolicitudes {
     this.error.set('');
     this.api.retirar(solicitud.codigo).subscribe({
       next: () => this.solicitudes.update((lista) => lista.filter((p) => p.codigo !== solicitud.codigo)),
-      error: (e: HttpErrorResponse) => this.error.set(e.error?.mensaje ?? 'No pudimos retirar la solicitud.'),
+      error: (e: HttpErrorResponse) => this.error.set(e.error?.mensaje ?? 'No pudimos conectar con el servidor. Intenta más tarde.'),
     });
   }
 }
