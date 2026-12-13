@@ -1,0 +1,16 @@
+<h2>Ingresar</h2>
+
+<label>
+  Correo
+  <input data-testid="input-correo" #email type="email" (input)="correo.set(email.value)" />
+</label>
+<label>
+  Contraseña
+  <input data-testid="input-contrasena" #clave type="password" (input)="contrasena.set(clave.value)" />
+</label>
+
+@if (error()) {
+  <p data-testid="mensaje-error" role="alert">{{ error() }}</p>
+}
+
+<button data-testid="ingresar" type="button" (click)="ingresar()">Ingresar</button>
