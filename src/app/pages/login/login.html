@@ -1,0 +1,42 @@
+<section class="login">
+  <h2 class="login__titulo">Ingresar</h2>
+  <p class="login__texto">Entra con tu cuenta para gestionar tus solicitudes de adopción.</p>
+
+  @if (error()) {
+    <p class="mensaje mensaje--error" data-testid="mensaje-error">{{ error() }}</p>
+  }
+
+  <label class="campo">
+    <span>Correo</span>
+    <input
+      data-testid="input-correo"
+      type="email"
+      autocomplete="email"
+      placeholder="valentina@huellaamiga.co"
+      [value]="correo()"
+      (input)="correo.set($any($event.target).value)"
+    />
+  </label>
+
+  <label class="campo">
+    <span>Contraseña</span>
+    <input
+      data-testid="input-contrasena"
+      type="password"
+      autocomplete="current-password"
+      placeholder="Tu contraseña"
+      [value]="contrasena()"
+      (input)="contrasena.set($any($event.target).value)"
+    />
+  </label>
+
+  <button
+    class="boton login__boton"
+    type="button"
+    data-testid="ingresar"
+    [disabled]="enviando()"
+    (click)="ingresar()"
+  >
+    Ingresar
+  </button>
+</section>
