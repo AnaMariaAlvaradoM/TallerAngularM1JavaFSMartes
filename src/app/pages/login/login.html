@@ -1,0 +1,17 @@
+<section class="detalle">
+  <h2>Ingresar</h2>
+  <form class="tarjeta reserva" (submit)="$event.preventDefault(); ingresar()">
+    <label class="campo">
+      Correo
+      <input #email type="email" autocomplete="username" data-testid="input-correo" (input)="correo.set(email.value)" />
+    </label>
+    <label class="campo">
+      Contraseña
+      <input #clave type="password" autocomplete="current-password" data-testid="input-contrasena" (input)="contrasena.set(clave.value)" />
+    </label>
+    @if (error()) {
+      <p class="mensaje mensaje--error" role="alert" data-testid="mensaje-error">{{ error() }}</p>
+    }
+    <button type="submit" class="boton" data-testid="ingresar">Ingresar</button>
+  </form>
+</section>

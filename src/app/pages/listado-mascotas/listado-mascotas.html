@@ -1,0 +1,24 @@
+<section class="listado">
+  <h2 class="listado__titulo">Mascotas de Huella Amiga</h2>
+  <div class="filtros">
+    <input #campo class="filtros__buscador" data-testid="buscador" type="search" placeholder="Busca por nombre" (input)="busqueda.set(campo.value)" />
+    <label class="filtros__casilla">
+      <input #disponibles type="checkbox" data-testid="solo-disponibles" (change)="soloDisponibles.set(disponibles.checked)" />
+      Solo disponibles
+    </label>
+  </div>
+  @if (cargando()) {
+    <p class="mensaje" data-testid="cargando">Cargando las mascotas…</p>
+  } @else if (error()) {
+    <p class="mensaje mensaje--error" data-testid="mensaje-error">{{ error() }}</p>
+  } @else {
+    <p class="listado__total" data-testid="total-mascotas">{{ mascotasFiltradas().length }} mascotas</p>
+    <div class="listado__grilla">
+      @for (mascota of mascotasFiltradas(); track mascota.id) {
+        <app-tarjeta-mascota [mascota]="mascota" [esFavorita]="favoritos.esFavorita(mascota.id)" (favoritoAlternado)="alternarFavorito($event)" />
+      } @empty {
+        <p class="listado__vacio" data-testid="sin-mascotas">Ninguna mascota coincide con tu búsqueda.</p>
+      }
+    </div>
+  }
+</section>

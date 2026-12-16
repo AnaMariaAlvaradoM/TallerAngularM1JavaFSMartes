@@ -54,3 +54,4 @@ _docente/
 
 # Backend del módulo: se sube el .jar listo, no la carpeta de compilación
 backend/api-modulo1/target/
+backend/api-modulo1-codigo/api-modulo1/target/

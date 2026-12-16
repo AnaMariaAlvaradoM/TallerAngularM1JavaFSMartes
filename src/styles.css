@@ -14,6 +14,7 @@
 
 body {
   margin: 0;
+  line-height: 1.5;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color: var(--color-texto);
   background: var(--color-suave);
@@ -24,25 +25,25 @@ body {
 /* Encabezado */
 .encabezado { background: var(--color-oscuro); color: #fff; padding: 20px 16px; text-align: center; }
 .encabezado__marca { margin: 0; font-size: 2rem; }
-.encabezado__eslogan { margin: 4px 0 0; opacity: 0.85; }
-.encabezado__nav { display: flex; gap: 16px; justify-content: center; margin-top: 12px; }
+.encabezado__eslogan { margin: 8px 0 0; opacity: 0.85; }
+.encabezado__nav { display: flex; flex-wrap: wrap; gap: 12px 16px; justify-content: center; margin-top: 12px; }
 .encabezado__nav a { color: #fff; text-decoration: none; opacity: 0.85; }
 .encabezado__nav a.activo { opacity: 1; font-weight: 700; border-bottom: 2px solid #fff; }
 
 /* Listado */
-.listado__titulo { margin: 0; color: var(--color-oscuro); }
+.listado__titulo { margin: 0 0 16px; color: var(--color-oscuro); }
 .listado__total { margin: 4px 0 20px; color: #555; }
 .listado__grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
 .listado__vacio { color: #555; }
 
 /* Tarjeta */
-.tarjeta { background: #fff; border-radius: var(--radio); padding: 18px; box-shadow: 0 4px 14px rgb(60 24 132 / 0.08); display: flex; flex-direction: column; gap: 6px; }
+.tarjeta { background: #fff; border-radius: var(--radio); padding: 18px; box-shadow: 0 4px 14px rgb(60 24 132 / 0.08); display: flex; flex-direction: column; gap: 10px; }
 .tarjeta--adoptada { opacity: 0.7; }
 .tarjeta__etiquetas { display: flex; gap: 6px; flex-wrap: wrap; }
 .tarjeta__nombre { margin: 6px 0 2px; font-size: 1.2rem; }
 .tarjeta__dato { margin: 0; color: #444; }
 .tarjeta__descripcion { margin: 4px 0 0; color: #444; font-size: 0.95rem; }
-.tarjeta__acciones { display: flex; gap: 8px; margin-top: auto; padding-top: 12px; }
+.tarjeta__acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 12px; }
 
 /* Etiqueta */
 .etiqueta { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; text-transform: capitalize; }
@@ -68,3 +69,17 @@ body {
 .filtros__buscador { flex: 1; min-width: 200px; padding: 10px 14px; border: 1px solid #d8d2ea; border-radius: 10px; font: inherit; }
 .filtros__casilla { display: flex; align-items: center; gap: 6px; }
 .encabezado__contador { display: inline-block; min-width: 22px; margin-left: 4px; padding: 0 6px; border-radius: 999px; background: #fff; color: var(--color-principal); font-weight: 700; text-align: center; }
+
+.portada { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 32px; }
+.portada__titulo, .portada__texto { margin: 0; }
+.portada__titulo { line-height: 1.3; }
+.portada__boton { display: inline-block; flex: none; }
+.detalle { display: flex; flex-direction: column; gap: 20px; max-width: 640px; margin: 0 auto; }
+.detalle > h2, .reserva > h3 { margin: 0; line-height: 1.3; }
+.reserva { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
+.reserva .campo { margin: 0; gap: 8px; }
+.carrito { display: flex; flex-direction: column; gap: 20px; max-width: 640px; margin: 0 auto; }
+.carrito > .listado__titulo, .carrito > .listado__vacio { margin: 0; }
+.aviso { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.aviso > h2, .aviso > p { margin: 0; }
+.aviso > .boton { flex: none; }
