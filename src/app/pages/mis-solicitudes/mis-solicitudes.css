@@ -1,0 +1,35 @@
+.listado__titulo {
+  margin-bottom: 12px;
+}
+
+.solicitudes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.solicitud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #fff;
+  border-radius: var(--radio);
+  padding: 14px 18px;
+}
+
+.solicitud__datos {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.solicitud__codigo {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.solicitud__retirar {
+  flex: none;
+  padding: 8px 16px;
+}
