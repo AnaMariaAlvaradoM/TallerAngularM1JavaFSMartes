@@ -1,0 +1,24 @@
+<section class="listado">
+  <h2 class="listado__titulo">Ellos te están esperando</h2>
+  <p class="listado__total">Conoce a algunas de las mascotas que todavía buscan hogar.</p>
+
+  @if (cargando()) {
+    <p class="mensaje" data-testid="cargando">Cargando mascotas…</p>
+  } @else if (error(); as mensaje) {
+    <p class="mensaje mensaje--error" data-testid="mensaje-error">{{ mensaje }}</p>
+  } @else {
+    <div class="listado__grilla">
+      @for (mascota of destacadas(); track mascota.id) {
+        <app-tarjeta-mascota
+          [mascota]="mascota"
+          [esFavorita]="favoritos.esFavorita(mascota.id)"
+          (favoritoAlternado)="favoritos.alternar($event)"
+        />
+      }
+    </div>
+  }
+
+  <p>
+    <a class="boton" data-testid="ir-a-mascotas" routerLink="/mascotas">Ver todas las mascotas</a>
+  </p>
+</section>

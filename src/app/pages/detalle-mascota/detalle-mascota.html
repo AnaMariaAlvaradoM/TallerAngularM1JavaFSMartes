@@ -1,0 +1,81 @@
+@if (cargando()) {
+  <p class="mensaje" data-testid="cargando">Cargando mascota…</p>
+} @else if (error(); as mensaje) {
+  <section class="listado">
+    <p class="mensaje mensaje--error" data-testid="mensaje-error">{{ mensaje }}</p>
+    <a class="boton boton--secundario" routerLink="/mascotas">Volver al listado</a>
+  </section>
+} @else if (mascota(); as m) {
+  <article class="tarjeta">
+    <div class="tarjeta__etiquetas">
+      <app-etiqueta [texto]="m.especie" />
+      @if (m.adoptada) {
+        <app-etiqueta texto="Adoptada" tono="exito" />
+      }
+    </div>
+    <h2 class="tarjeta__nombre" data-testid="detalle-nombre">{{ m.nombre }}</h2>
+    <p class="tarjeta__descripcion">{{ m.descripcion }}</p>
+  </article>
+
+  <section class="tarjeta">
+    <h3 class="tarjeta__nombre">Solicitud de adopción</h3>
+
+    @if (solicitudEnviada()) {
+      <p class="mensaje mensaje--exito" data-testid="solicitud-exitosa">
+        ¡Recibimos tu solicitud para adoptar a {{ m.nombre }}! Te contactaremos pronto.
+      </p>
+    } @else {
+      <label class="campo">
+        Nombre completo
+        <input
+          type="text"
+          data-testid="input-nombre"
+          [value]="nombreCompleto()"
+          (input)="nombreCompleto.set($any($event.target).value)"
+        />
+      </label>
+      <label class="campo">
+        Correo
+        <input
+          type="email"
+          data-testid="input-correo"
+          [value]="correo()"
+          (input)="correo.set($any($event.target).value)"
+        />
+      </label>
+      <label class="campo">
+        ¿Por qué quieres adoptar?
+        <textarea
+          rows="4"
+          data-testid="input-motivo"
+          [value]="motivo()"
+          (input)="motivo.set($any($event.target).value)"
+        ></textarea>
+      </label>
+
+      @if (errorSolicitud(); as mensajeSolicitud) {
+        <p class="mensaje mensaje--error">{{ mensajeSolicitud }}</p>
+      }
+
+      <button
+        type="button"
+        class="boton"
+        data-testid="enviar-solicitud"
+        [disabled]="!formularioCompleto() || enviando()"
+        (click)="enviarSolicitud(m.id)"
+      >
+        {{ enviando() ? 'Enviando…' : 'Enviar solicitud' }}
+      </button>
+    }
+
+    <div class="tarjeta__acciones">
+      <a class="boton boton--secundario" routerLink="/mascotas">Volver al listado</a>
+    </div>
+  </section>
+} @else {
+  <section class="listado">
+    <h2 class="listado__titulo" data-testid="mascota-no-encontrada">Mascota no encontrada</h2>
+    <p class="listado__vacio">No encontramos una mascota con ese número.</p>
+    <a class="boton" data-testid="volver-listado" routerLink="/mascotas">Volver al listado</a>
+  </section>
+}
