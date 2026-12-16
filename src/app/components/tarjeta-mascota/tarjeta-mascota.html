@@ -2,11 +2,17 @@
   <div class="tarjeta__etiquetas">
     <app-etiqueta [texto]="mascota().especie" />
     @if (mascota().adoptada) {
-      <app-etiqueta texto="Adoptada" tono="exito" />
+    <app-etiqueta texto="Adoptada" tono="exito" />
     }
   </div>
 
   <h2 class="tarjeta__nombre" data-testid="nombre-mascota">{{ mascota().nombre }}</h2>
   <p class="tarjeta__dato" data-testid="edad-mascota">Edad: {{ edadFormateada() }}</p>
   <p class="tarjeta__descripcion">{{ mascota().descripcion }}</p>
+
+  <div class="tarjeta__acciones">
+    <a class="boton" [routerLink]="['/mascotas', mascota().id]" data-testid="ver-detalle">
+      Ver detalle
+    </a>
+  </div>
 </article>

@@ -1,0 +1,16 @@
+<section class="listado">
+    <h2 class="listado__titulo">Encuentra a tu mejor amigo</h2>
+    <p class="listado__total">Algunas de las mascotas que hoy buscan un hogar:</p>
+
+    <div class="listado__grilla">
+        @for (mascota of mascotasDisponibles; track mascota.id) {
+        <app-tarjeta-mascota [mascota]="mascota" />
+        }
+    </div>
+
+    <div class="tarjeta__acciones">
+        <a class="boton" routerLink="/mascotas" data-testid="ir-a-mascotas">
+            Ver todas las mascotas
+        </a>
+    </div>
+</section>
