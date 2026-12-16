@@ -304,6 +304,42 @@
       "modulo": 2,
       "titulo": "Estructura de la Fase 6",
       "test": "src/pruebas/fase6/06-estructura.test.mjs"
+    },
+    {
+      "id": "7.1",
+      "modulo": 2,
+      "titulo": "Backend · Solicitudes protegidas",
+      "test": "backend/api-huella/src/test/java/co/huellaamiga/api/pruebas/fase7/Fase7ProtegidasTest.java"
+    },
+    {
+      "id": "7.2",
+      "modulo": 2,
+      "titulo": "Backend · Cada quien, lo suyo",
+      "test": "backend/api-huella/src/test/java/co/huellaamiga/api/pruebas/fase7/Fase7DuenoTest.java"
+    },
+    {
+      "id": "7.3",
+      "modulo": 2,
+      "titulo": "Interceptor del token",
+      "test": "src/pruebas/fase7/03-auth-interceptor.spec.ts"
+    },
+    {
+      "id": "7.4",
+      "modulo": 2,
+      "titulo": "Interceptor de errores",
+      "test": "src/pruebas/fase7/04-errores-interceptor.spec.ts"
+    },
+    {
+      "id": "7.5",
+      "modulo": 2,
+      "titulo": "Guard y regreso después de ingresar",
+      "test": "src/pruebas/fase7/05-guard-y-regreso.spec.ts"
+    },
+    {
+      "id": "7.6",
+      "modulo": 2,
+      "titulo": "Estructura de la Fase 7",
+      "test": "src/pruebas/fase7/06-estructura.test.mjs"
     }
   ]
 }
