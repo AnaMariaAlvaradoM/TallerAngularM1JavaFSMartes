@@ -1,0 +1,63 @@
+@if (cargando()) {
+  <p class="mensaje" data-testid="cargando">Cargando mascota...</p>
+} @else if (noEncontrada()) {
+  <div data-testid="mascota-no-encontrada">
+    <p class="mensaje mensaje--error">Mascota no encontrada.</p>
+    <a routerLink="/mascotas">Volver al listado</a>
+  </div>
+} @else if (error()) {
+  <p class="mensaje mensaje--error" data-testid="mensaje-error">{{ error() }}</p>
+} @else if (mascota(); as m) {
+  <!-- Información de la mascota -->
+  
+  <form (ngSubmit)="enviarSolicitud(m.id)" class="campo">
+    <label>
+      Nombre completo
+      <input
+        type="text"
+        data-testid="input-nombre"
+        [value]="nombre()"
+        (input)="nombre.set($any($event.target).value)"
+      />
+    </label>
+
+    <label>
+      Correo electrónico
+      <input
+        type="email"
+        data-testid="input-correo"
+        [value]="correo()"
+        (input)="correo.set($any($event.target).value)"
+      />
+    </label>
+
+    <label>
+      Motivo de adopción
+      <textarea
+        data-testid="input-motivo"
+        [value]="motivo()"
+        (input)="motivo.set($any($event.target).value)"
+      ></textarea>
+    </label>
+
+    <button
+      type="submit"
+      data-testid="enviar-solicitud"
+      [disabled]="formularioInvalido() || enviando()"
+    >
+      Enviar solicitud
+    </button>
+  </form>
+
+  @if (solicitudEnviada()) {
+    <p class="mensaje mensaje--exito" data-testid="solicitud-exitosa">
+      ¡Solicitud enviada! Nos pondremos en contacto contigo pronto.
+    </p>
+  }
+
+  @if (errorSolicitud()) {
+    <p class="mensaje mensaje--error" data-testid="mensaje-error">
+      {{ errorSolicitud() }}
+    </p>
+  }
+}

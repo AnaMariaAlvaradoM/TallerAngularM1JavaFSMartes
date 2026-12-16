@@ -1,0 +1,47 @@
+<section class="listado">
+  <h1 class="listado__titulo">Encuentra a tu compañero</h1>
+  <p class="listado__total">Mascotas disponibles para adoptar</p>
+
+  <div class="filtros">
+    @if (cargando()) {
+      <p class="mensaje" data-testid="cargando">Cargando mascotas...</p>
+    } @else if (error()) {
+      <p class="mensaje mensaje--error" data-testid="mensaje-error">{{ error() }}</p>
+    } @else {
+      <input
+        type="text"
+        class="filtros__buscador"
+        data-testid="buscador"
+        placeholder="Buscar por nombre..."
+        [value]="busqueda()"
+        (input)="busqueda.set($any($event.target).value)"
+      />
+
+      <label class="filtros__casilla">
+        <input
+          type="checkbox"
+          data-testid="solo-disponibles"
+          [checked]="soloDisponibles()"
+          (change)="soloDisponibles.set($any($event.target).checked)"
+        />
+        Solo disponibles
+      </label>
+    }
+  </div>
+
+  <p class="listado__total" data-testid="total-mascotas">
+    {{ totalMascotas() }} mascota(s) encontrada(s)
+  </p>
+
+  <div class="listado__grilla">
+    @for (mascota of mascotasFiltradas(); track mascota.id) {
+      <app-tarjeta-mascota
+        [mascota]="mascota"
+        [esFavorita]="favoritosStore.esFavorita(mascota.id)"
+        (favoritoAlternado)="favoritosStore.alternar($event)"
+      />
+    } @empty {
+      <p class="mensaje listado__vacio" data-testid="sin-mascotas">No hay mascotas disponibles</p>
+    }
+  </div>
+</section>

@@ -1,0 +1,26 @@
+<section class="mi-lista">
+  <header class="mi-lista__encabezado">
+    <div>
+      <p class="mi-lista__eyebrow">Tus elegidas</p>
+      <h1>Mi lista de favoritos</h1>
+    </div>
+    <span class="mi-lista__contador">{{ misMascotas().length }} mascota(s)</span>
+  </header>
+
+  <div class="mi-lista__grilla">
+    @for (mascota of misMascotas(); track mascota.id) {
+      <app-tarjeta-mascota
+        [mascota]="mascota"
+        [esFavorita]="true"
+        (favoritoAlternado)="quitar($event)"
+      />
+    } @empty {
+      <div class="mi-lista__vacia">
+        <span aria-hidden="true">🐾</span>
+        <h2>Tu lista espera una nueva amistad</h2>
+        <p data-testid="lista-vacia">Todavía no has marcado ninguna mascota.</p>
+        <a class="boton" routerLink="/mascotas">Descubrir mascotas</a>
+      </div>
+    }
+  </div>
+</section>

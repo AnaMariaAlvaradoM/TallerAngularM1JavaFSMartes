@@ -1,0 +1,49 @@
+<section class="mi-lista">
+  <header class="mi-lista__encabezado">
+    <div>
+      <p class="mi-lista__eyebrow">Tus envíos</p>
+      <h1>Mis solicitudes</h1>
+    </div>
+    <span class="mi-lista__contador">{{ solicitudes().length }} solicitud(es)</span>
+  </header>
+
+  @if (mensaje()) {
+    <p class="mensaje mensaje--error mis-solicitudes__error" data-testid="mensaje-error">
+      {{ mensaje() }}
+    </p>
+  }
+
+  <div class="mi-lista__grilla mis-solicitudes__grilla">
+    @for (solicitud of solicitudes(); track solicitud.codigo) {
+      <article class="mis-solicitudes__tarjeta" data-testid="solicitud">
+        <img
+          class="mis-solicitudes__imagen"
+          [src]="fotoMascota(solicitud.mascotaId)"
+          [alt]="'Fotografía de ' + solicitud.nombreMascota"
+        />
+
+        <div class="mis-solicitudes__contenido">
+          <h2>{{ solicitud.nombreMascota }}</h2>
+          <p class="mis-solicitudes__codigo">{{ solicitud.codigo }}</p>
+          <p class="mis-solicitudes__descripcion">
+            {{ descripcionMascota(solicitud.mascotaId) }}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="boton boton--secundario mis-solicitudes__retirar"
+          data-testid="retirar"
+          (click)="retirar(solicitud.codigo)">
+          Retirar
+        </button>
+      </article>
+    } @empty {
+      <div class="mi-lista__vacia">
+        <span aria-hidden="true">📋</span>
+        <h2>Aún no tienes solicitudes</h2>
+        <p data-testid="sin-solicitudes">Aún no has enviado solicitudes.</p>
+      </div>
+    }
+  </div>
+</section>
