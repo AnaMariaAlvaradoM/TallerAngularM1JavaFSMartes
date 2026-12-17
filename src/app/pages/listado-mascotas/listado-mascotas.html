@@ -12,6 +12,11 @@
     </label>
   </div>
 
+  @if (cargando()) {
+  <p class="mensaje" data-testid="cargando">Cargando mascotas...</p>
+  } @else if (error(); as mensaje) {
+  <p class="mensaje mensaje--error" data-testid="mensaje-error">{{ mensaje }}</p>
+  } @else {
   <p class="listado__total" data-testid="total-mascotas">
     {{ mascotasFiltradas().length }} mascotas buscan hogar
   </p>
@@ -26,4 +31,5 @@
     </p>
     }
   </div>
+  }
 </section>

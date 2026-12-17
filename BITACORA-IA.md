@@ -47,3 +47,18 @@ Verifiqué que no se usaran @Injectable, @Output, EventEmitter, BehaviorSubject 
 
 **4. Qué cambié y cómo lo verifiqué** (documentación, pruebas, navegador):
 Apliqué los cambios manualmente y validé con npm run calificar -- 3 (y las fases 1 y 2) para confirmar que todas las pruebas pasan sin regresiones.
+
+---
+## Fase 4 · API real, refactor y entrega
+
+**1. Qué le pedí a la IA (el prompt):**
+Guía paso a paso para conectar el portal a la API real con MascotasApi (@Service() e inject(HttpClient)), crear SolicitudAdopcion y mensajeDeError, agregar estados cargando/error y el formulario de solicitud en el detalle, y retirar el uso de mascotas.mock de todas las vistas.
+
+**2. Qué me propuso (resumen, sin pegar todo):**
+Centralizar las llamadas HTTP en MascotasApi usando rutas relativas /api/..., traducir códigos 0, 404, >=500 y otros en mensajeDeError, manejar carga/error con signals en ListadoMascotas y DetalleMascota, validar campos con computed() para deshabilitar el botón, y conectar Inicio y MiLista al mismo servicio.
+
+**3. Qué detecté** (señales de Angular viejo, errores o cosas que no entendía):
+Verifiqué que no se usara HttpClientModule, constructor(private http: HttpClient), @Injectable ni effect(), que ningún componente o página importara HttpClient ni mascotas.mock, y que un 404 en detalle mostrara "Mascota no encontrada" en lugar de error de servidor.
+
+**4. Qué cambié y cómo lo verifiqué** (documentación, pruebas, navegador):
+Apliqué los cambios manualmente y validé con npm run calificar -- M1 para comprobar las 124 pruebas del Módulo 1 (Fases 1 a 4), además de probar con el backend local (api-modulo1.jar) y ng serve.

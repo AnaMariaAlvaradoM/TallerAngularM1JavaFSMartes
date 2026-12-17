@@ -3,7 +3,7 @@
     <p class="listado__total">Algunas de las mascotas que hoy buscan un hogar:</p>
 
     <div class="listado__grilla">
-        @for (mascota of mascotasDisponibles; track mascota.id) {
+        @for (mascota of mascotasDisponibles(); track mascota.id) {
         <app-tarjeta-mascota [mascota]="mascota" [esFavorita]="esFavorita(mascota.id)"
             (favoritoAlternado)="alternarFavorita($event)" />
         }
