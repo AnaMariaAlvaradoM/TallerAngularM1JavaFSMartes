@@ -14,5 +14,13 @@
     <a class="boton" [routerLink]="['/mascotas', mascota().id]" data-testid="ver-detalle">
       Ver detalle
     </a>
+    <button type="button" class="boton boton--secundario" data-testid="boton-favorito"
+      (click)="favoritoAlternado.emit(mascota().id)">
+      @if (esFavorita()) {
+      ❤️ En mi lista
+      } @else {
+      🤍 Me interesa
+      }
+    </button>
   </div>
 </article>

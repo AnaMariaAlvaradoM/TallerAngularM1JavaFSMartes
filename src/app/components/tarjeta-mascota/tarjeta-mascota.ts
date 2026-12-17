@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Mascota } from '../../models/mascota';
 import { Etiqueta } from '../../shared/etiqueta/etiqueta';
@@ -11,6 +11,8 @@ import { Etiqueta } from '../../shared/etiqueta/etiqueta';
 })
 export class TarjetaMascota {
   readonly mascota = input.required<Mascota>();
+  readonly esFavorita = input(false);
+  readonly favoritoAlternado = output<number>();
 
   edadFormateada(): string {
     const meses = this.mascota().edadMeses;

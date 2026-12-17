@@ -43,7 +43,7 @@ export const MASCOTAS: Mascota[] = [
   },
   {
     id: 6,
-    nombre: 'Kira',
+    nombre: 'Nube',
     especie: 'gato',
     edadMeses: 48,
     descripcion: 'Dulce y serena, se adapta muy bien a apartamentos tranquilos.',
