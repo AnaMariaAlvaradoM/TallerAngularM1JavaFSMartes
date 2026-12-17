@@ -1,0 +1,26 @@
+<article class="tarjeta" [class.tarjeta--adoptada]="mascota().adoptada">
+  <div class="tarjeta__etiquetas">
+    <app-etiqueta [texto]="mascota().especie" />
+    @if (mascota().adoptada) {
+    <app-etiqueta texto="Adoptada" tono="exito" />
+    }
+  </div>
+
+  <h2 class="tarjeta__nombre" data-testid="nombre-mascota">{{ mascota().nombre }}</h2>
+  <p class="tarjeta__dato" data-testid="edad-mascota">Edad: {{ edadFormateada() }}</p>
+  <p class="tarjeta__descripcion">{{ mascota().descripcion }}</p>
+
+  <div class="tarjeta__acciones">
+    <a class="boton" [routerLink]="['/mascotas', mascota().id]" data-testid="ver-detalle">
+      Ver detalle
+    </a>
+    <button type="button" class="boton boton--secundario" data-testid="boton-favorito"
+      (click)="favoritoAlternado.emit(mascota().id)">
+      @if (esFavorita()) {
+      ❤️ En mi lista
+      } @else {
+      🤍 Me interesa
+      }
+    </button>
+  </div>
+</article>

@@ -1,0 +1,75 @@
+@if (cargando()) {
+<p class="mensaje" data-testid="cargando">Cargando información de la mascota...</p>
+} @else if (noEncontrada()) {
+<section class="mensaje mensaje--error">
+    <p data-testid="mascota-no-encontrada">Mascota no encontrada</p>
+    <div class="tarjeta__acciones">
+        <a class="boton" routerLink="/mascotas" data-testid="volver-listado">
+            Volver al listado
+        </a>
+    </div>
+</section>
+} @else if (error(); as mensaje) {
+<section class="mensaje mensaje--error">
+    <p data-testid="mensaje-error">{{ mensaje }}</p>
+    <div class="tarjeta__acciones">
+        <a class="boton" routerLink="/mascotas" data-testid="volver-listado">
+            Volver al listado
+        </a>
+    </div>
+</section>
+} @else if (mascota(); as m) {
+<article class="tarjeta">
+    <div class="tarjeta__etiquetas">
+        <app-etiqueta [texto]="m.especie" />
+        @if (m.adoptada) {
+        <app-etiqueta texto="Adoptada" tono="exito" />
+        }
+    </div>
+
+    <h2 class="tarjeta__nombre" data-testid="detalle-nombre">{{ m.nombre }}</h2>
+    <p class="tarjeta__descripcion">{{ m.descripcion }}</p>
+
+    <hr />
+
+    <h3>Solicitar adopción</h3>
+
+    @if (solicitudExitosa()) {
+    <p class="mensaje mensaje--exito" data-testid="solicitud-exitosa">
+        ¡Solicitud enviada con éxito! La fundación se pondrá en contacto contigo.
+    </p>
+    } @else {
+    @if (errorSolicitud(); as msgError) {
+    <p class="mensaje mensaje--error">{{ msgError }}</p>
+    }
+
+    <form (submit)="enviarSolicitud($event)">
+        <div class="campo">
+            <label for="nombre">Nombre completo</label>
+            <input id="nombre" type="text" data-testid="input-nombre" [value]="nombreCompleto()"
+                (input)="actualizarCampo('nombre', $event)" />
+        </div>
+
+        <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" type="email" data-testid="input-correo" [value]="correo()"
+                (input)="actualizarCampo('correo', $event)" />
+        </div>
+
+        <div class="campo">
+            <label for="motivo">¿Por qué quieres adoptarla?</label>
+            <textarea id="motivo" rows="3" data-testid="input-motivo" [value]="motivo()"
+                (input)="actualizarCampo('motivo', $event)"></textarea>
+        </div>
+
+        <div class="tarjeta__acciones">
+            <button type="submit" class="boton" data-testid="enviar-solicitud"
+                [disabled]="!formularioValido() || enviando()">
+                Enviar solicitud
+            </button>
+            <a class="boton boton--secundario" routerLink="/mascotas">Volver al listado</a>
+        </div>
+    </form>
+    }
+</article>
+}

@@ -1,0 +1,13 @@
+<section class="listado">
+    <h2 class="listado__titulo">Mi lista de favoritas</h2>
+
+    <div class="listado__grilla">
+        @for (mascota of mascotasFavoritas(); track mascota.id) {
+        <app-tarjeta-mascota [mascota]="mascota" [esFavorita]="true" (favoritoAlternado)="quitarFavorita($event)" />
+        } @empty {
+        <p class="listado__vacio" data-testid="lista-vacia">
+            Todavía no has marcado ninguna mascota en tu lista.
+        </p>
+        }
+    </div>
+</section>
